@@ -2,7 +2,12 @@
 
 Software engineer in Lagos, Nigeria. Most people call me Laughter, because that is what Isaac means. I started in frontend and kept going: backends, smart contracts, privacy tools, and AI agents that have to ask first.
 
-[![From interface to protocol. Isaac Makinde, software engineer](public/og/home.png)](https://isaacmakinde.xyz)
+<a href="https://isaacmakinde.xyz">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
+    <img src=".github/readme/hero-light.svg" alt="From interface to protocol. Isaac Makinde, software engineer." width="100%">
+  </picture>
+</a>
 
 **[Portfolio](https://isaacmakinde.xyz)** · [Résumé](https://isaacmakinde.xyz/resume) · [LinkedIn](https://linkedin.com/in/isaacmakinde) · [X](https://x.com/isaacmakinde_) · [Telegram](https://t.me/isaacmakinde) · [Email](mailto:ismakinde@gmail.com)
 
@@ -37,51 +42,12 @@ I also have [77 merged pull requests](https://isaacmakinde.xyz/open-source) acro
 
 ## About this repository
 
-The portfolio is React and Vite, with every page prerendered to static HTML. There is no framework server. The one dynamic piece is a Vercel Function for the contact form.
-
-The mark on the home page scrambles and restores itself with an invertible matrix, a nod to my final-year project. The code is in [`src/components/CipherMark.jsx`](src/components/CipherMark.jsx).
-
-### Run it
-
-Needs Node 20 or later.
+This is the source of [isaacmakinde.xyz](https://isaacmakinde.xyz), built with React, Vite and Framer Motion. Every page is prerendered to static HTML, so it loads fast and reads well without JavaScript. The mark that encrypts and decrypts itself is a nod to my final-year project in Mathematics.
 
 ```bash
 npm ci
-npm run dev      # local development
-npm run build    # client build, server build, then prerender into dist/
-npm test         # contact API tests, then checks on the built HTML (run build first)
-npm run lint
+npm run dev
 ```
-
-### Where things are
-
-| Path | What it holds |
-| --- | --- |
-| `src/data/projects.js` | Case studies. Add an entry and it gets a page, a sitemap line and metadata |
-| `src/data/profile.js` | Experience, education and skills |
-| `src/data/contributions.json` | Merged pull requests |
-| `src/routes.jsx` | Every page, with its title, description and structured data |
-| `src/site.config.js` | The site's public address |
-| `scripts/prerender.mjs` | Writes the HTML, sitemap, `robots.txt` and `llms.txt` |
-| `scripts/og.mjs` | Draws the social cards. Run it after adding a case study |
-| `src/pages/Home.jsx` | The home page, including the About story |
-| `public/resume.html` | The résumé, with a print layout |
-
-### Contact form
-
-The form posts to `/api/contact`, a Vercel Function that validates the message and sends it through the [Resend](https://resend.com) HTTP API. The visitor's address becomes the Reply-To, so replying goes straight to them.
-
-| Variable | Purpose |
-| --- | --- |
-| `RESEND_API_KEY` | Server-side key. Never expose it through a `VITE_` variable |
-| `RESEND_FROM_EMAIL` | A sender address approved in Resend |
-| `CONTACT_TO_EMAIL` | Optional. Where messages go. Defaults to `ismakinde@gmail.com` |
-
-If the first two are missing, the function answers `503 EMAIL_NOT_CONFIGURED` and the form falls back to FormSubmit. Local development always uses FormSubmit, so a test message sent from `npm run dev` is a real one. The function also checks the origin, limits message size and uses a honeypot field.
-
-### Deploying
-
-Vercel builds every branch and deploys `main` to production. See [`docs/domain-launch-checklist.md`](docs/domain-launch-checklist.md) for the domain and search engine steps.
 
 ## Copyright
 

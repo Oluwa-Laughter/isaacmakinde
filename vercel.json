@@ -2,19 +2,45 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "isaacmakinde.vercel.app"
+        }
+      ],
+      "destination": "https://isaacmakinde.xyz/:path*",
+      "permanent": true
+    }
+  ],
   "functions": {
-    "api/contact.js": { "maxDuration": 10 }
+    "api/contact.js": {
+      "maxDuration": 10
+    }
   },
   "headers": [
     {
       "source": "/(fonts|shots|projects|og)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]
