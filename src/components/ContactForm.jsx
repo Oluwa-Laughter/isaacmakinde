@@ -72,12 +72,12 @@ export default function ContactForm() {
         <label>Your name<input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
         <label>Your email<input type="email" name="email" required maxLength={160} autoComplete="email" placeholder="you@company.com" /></label>
       </div>
-      <label>What is this about?
-        <select name="inquiry" required defaultValue="">
-          <option value="" disabled>Select an option</option>
-          {inquiries.map((item) => <option key={item}>{item}</option>)}
-        </select>
-      </label>
+      <fieldset className="topics">
+        <legend>What is this about?</legend>
+        {inquiries.map((item) => (
+          <label key={item}><input type="radio" name="inquiry" value={item} required /><span>{item}</span></label>
+        ))}
+      </fieldset>
       <label>Your message<textarea name="message" required minLength={10} maxLength={3000} rows={5} /></label>
       <button type="submit" className="button button-primary" disabled={sending}>{sending ? "Sending" : "Send message"}<Icon.Send aria-hidden="true" /></button>
       <div className={delivered ? "form-status is-sent" : "form-status"} role="status" aria-live="polite">

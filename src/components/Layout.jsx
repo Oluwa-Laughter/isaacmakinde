@@ -78,7 +78,7 @@ function Footer() {
           return <Ext key={name} href={url}><Mark aria-hidden="true" />{name}</Ext>;
         })}
       </nav>
-      <span>{person.name}, {person.city}</span>
+      <small>© 2026 {person.name}. All rights reserved.</small>
     </footer>
   );
 }

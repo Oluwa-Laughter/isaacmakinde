@@ -256,9 +256,17 @@ main:focus { outline: none; }
 .contact-form { display: grid; gap: 20px; }
 .contact-form label { display: grid; gap: 9px; font-size: 16px; font-weight: 550; }
 .contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.contact-form input, .contact-form select, .contact-form textarea { width: 100%; min-width: 0; padding: 15px 16px; border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); border-radius: 0; background: var(--bg); font-size: 17px; font-weight: 400; transition: border-color .2s; }
-.contact-form :is(input, select, textarea):hover { border-color: var(--fg); }
-.contact-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.contact-form input, .contact-form textarea { width: 100%; min-width: 0; padding: 15px 16px; border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); border-radius: 0; background: var(--bg); font-size: 17px; font-weight: 400; transition: border-color .2s; }
+.contact-form :is(input, textarea):hover { border-color: var(--fg); }
+.contact-form :is(input, textarea):focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.topics { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.topics legend { margin-bottom: 11px; padding: 0; font-size: 16px; font-weight: 550; }
+.contact-form .topics label { position: relative; display: block; }
+.contact-form .topics input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.topics span { display: flex; align-items: center; min-height: 46px; padding: 9px 18px; border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent); background: var(--bg); font-weight: 500; transition: background .25s, color .25s, border-color .2s; }
+.topics input:hover + span { border-color: var(--fg); }
+.topics input:checked + span { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+.topics input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
 .contact-form textarea { resize: vertical; }
 .contact-form ::placeholder { color: var(--muted); opacity: 1; }
 .form-status { display: flex; gap: 12px; min-height: 28px; }
@@ -270,6 +278,7 @@ main:focus { outline: none; }
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 34px; color: var(--muted); font-size: 15px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 .site-footer nav a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 550; color: var(--fg); }
+.site-footer small { font-size: inherit; }
 .site-footer .wordmark { color: var(--fg); }
 
 /* Inner pages */

@@ -1,6 +1,6 @@
 # Isaac Makinde
 
-Software engineer in Lagos, Nigeria. I started in frontend and followed the problems down: smart contracts, privacy tools, and AI agents that have to ask first.
+Software engineer in Lagos, Nigeria. Most people call me Laughter, because that is what Isaac means. I started in frontend and kept going: backends, smart contracts, privacy tools, and AI agents that have to ask first.
 
 [![From interface to protocol. Isaac Makinde, software engineer](public/og/home.png)](https://isaacmakinde.xyz)
 
@@ -27,7 +27,11 @@ I also have [77 merged pull requests](https://isaacmakinde.xyz/open-source) acro
 - **Backend and tooling:** Node.js, Axum, PostgreSQL, Supabase, MCP servers, GitHub Actions
 - **Still learning:** zero-knowledge circuits, homomorphic encryption, account abstraction, Ethereum client internals
 
-**Experience:** Frontend Engineer at Lumina and Komtal Business Consult, and freelance since 2023. **Education:** B.Sc. Mathematics, University of Lagos.
+**Experience:** Frontend Engineer at Lumina and Komtal Business Consult, and freelance since 2023.
+
+**Education:** B.Sc. Mathematics, Second Class (Upper Division), University of Lagos.
+
+**Training:** Web3Bridge and Cyfrin Updraft, up to Advanced Foundry. My largest training build is [Name & Mint](https://github.com/Oluwa-Laughter/name-mint-price), an ENS and NFT app on an upgradeable Diamond.
 
 ---
 
@@ -60,6 +64,7 @@ npm run lint
 | `src/site.config.js` | The site's public address |
 | `scripts/prerender.mjs` | Writes the HTML, sitemap, `robots.txt` and `llms.txt` |
 | `scripts/og.mjs` | Draws the social cards. Run it after adding a case study |
+| `src/pages/Home.jsx` | The home page, including the About story |
 | `public/resume.html` | The résumé, with a print layout |
 
 ### Contact form
@@ -77,3 +82,7 @@ If the first two are missing, the function answers `503 EMAIL_NOT_CONFIGURED` an
 ### Deploying
 
 Vercel builds every branch and deploys `main` to production. See [`docs/domain-launch-checklist.md`](docs/domain-launch-checklist.md) for the domain and search engine steps.
+
+## Copyright
+
+© 2026 Isaac Makinde. All rights reserved. You are welcome to read the code and learn from it, but please do not copy the design, writing or photograph. The full terms are in [`LICENSE`](LICENSE), and the fonts and libraries I use are credited in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
