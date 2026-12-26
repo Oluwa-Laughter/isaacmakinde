@@ -13,38 +13,46 @@ export const socials = [
   { name: "Telegram", url: "https://t.me/isaacmakinde" },
 ];
 
-/** What I can take on, each with somewhere to see it. */
+/** What I do, each with somewhere to see it. */
 export const capabilities = [
   {
-    title: "Build the interface",
-    text: "Take a Figma file or a rough idea to a fast, accessible app in React and Next.js, with the states, forms and animation worked out.",
+    title: "Frontend",
+    text: "Fast, accessible apps in React, Next.js and TypeScript, from a Figma file to production.",
     proof: ["See the frontend work", "/#interfaces"],
   },
   {
-    title: "Write and test contracts",
-    text: "Vaults, escrow, governance and signed quotes in Solidity, Soroban or Clarity, with unit, fuzz and invariant tests.",
+    title: "Backend",
+    text: "APIs in Node.js and Rust, PostgreSQL, sessions, webhooks and deployment, so I can ship the whole product.",
+    proof: ["See StealthBridge", "/work/stealthbridge"],
+  },
+  {
+    title: "Smart contracts",
+    text: "Vaults, escrow, governance and signed quotes in Solidity, with Foundry tests. I also write contracts in Soroban and Clarity.",
     proof: ["See Kudex", "/work/kudex"],
   },
   {
-    title: "Connect the two",
-    text: "Wallet sign-in, signatures, transaction states and network changes, handled so people always know what they are signing.",
-    proof: ["See HashGuard", "/work/hashguard"],
-  },
-  {
-    title: "Design for privacy",
-    text: "Work out what a system reveals and to whom, then build tools and flows that reveal less. Mostly on Zcash and Stellar.",
+    title: "Privacy",
+    text: "Tools and payment flows that reveal less, mostly on Zcash and Stellar.",
     proof: ["See Zerynex", "/work/zerynex"],
   },
   {
-    title: "Give AI agents limits",
-    text: "Connect agents over MCP so they can research and propose, while a person or a contract keeps the power to spend.",
+    title: "AI agents and workflows",
+    text: "I work with AI agents every day, and I build them: MCP servers, tool calling, and approval steps that keep a person in charge.",
     proof: ["See PrigenFi", "/work/prigenfi"],
   },
   {
-    title: "Ship the backend too",
-    text: "APIs in Node.js or Rust, PostgreSQL, sessions, webhooks and CI, so a product can go live without waiting on another team.",
-    proof: ["See StealthBridge", "/work/stealthbridge"],
+    title: "Automation",
+    text: "CI pipelines, scheduled checks and scripts that take over the repetitive work and catch mistakes early.",
+    proof: ["See a daily check", "https://github.com/stealthbridge-labs/stealthbridge-contracts/blob/main/.github/workflows/testnet-daily.yml"],
   },
+];
+
+/** Areas I am studying and using, without claiming to have mastered them. */
+export const learning = [
+  { title: "Zero-knowledge proofs", text: "How circuits and proof systems work, and how to use them safely in a product." },
+  { title: "Fully homomorphic encryption", text: "Computing on data that stays encrypted. I am applying it in PrigenFi with Zama." },
+  { title: "Cryptography", text: "Elliptic curves, finite fields, digital signatures and post-quantum schemes." },
+  { title: "Ethereum internals", text: "Execution clients and account abstraction. I have merged work in Besu and Erigon." },
 ];
 
 export const experience = [
@@ -83,6 +91,8 @@ export const experience = [
   },
 ];
 
+const gh = (repo) => `https://github.com/Oluwa-Laughter/${repo}`;
+
 export const education = [
   {
     company: "University of Lagos", role: "B.Sc. Mathematics", time: "2026", place: "Lagos, Nigeria",
@@ -94,10 +104,30 @@ export const education = [
   },
   {
     company: "Web3Bridge", role: "Web2 Beginner, Web2 Advanced and Web3", time: "Training",
-    summary: "The full path, from web fundamentals to Ethereum development.",
+    summary: "Where I learned Solidity and smart contract development, starting from web fundamentals and finishing with contracts and dApps of my own.",
     points: [
-      "Solidity, Foundry, factory contracts, events and connecting contracts to a frontend with Ethers.js.",
-      "Ethereum architecture, elliptic curves, signatures and the mathematics underneath them.",
+      "Solidity from the ground up: storage, access control, custom errors, events, factory contracts, and reading and writing storage in assembly.",
+      "Token and contract standards: ERC-20, ERC-721, ERC-4626 vaults, ERC-7984 confidential tokens, EIP-712 signatures and the EIP-2535 Diamond.",
+      "Testing in Foundry with unit and fuzz tests, and against a fork of Ethereum mainnet.",
+      "Connecting contracts to interfaces: EIP-1193 and EIP-6963 wallets, Ethers.js, Wagmi, Reown AppKit and Privy.",
+      "The theory underneath: Ethereum architecture, elliptic curves and signatures.",
+      "Open source: I started contributing in the same period, with 34 pull requests merged between August and October 2026.",
+    ],
+    builds: [
+      { name: "Name & Mint", note: "ENS lookup, an NFT studio and live Chainlink prices in one Next.js app. It runs on an upgradeable Diamond I deployed to Sepolia, and can mint two NFTs in one smart-account operation.", url: "https://name-and-mint.vercel.app", lead: true },
+      { name: "The Diamond behind it", note: "My EIP-2535 implementation: cut, loupe, ownership, NFT, price feed and file registry facets, with Foundry tests.", url: gh("name-mint-price/tree/main/contracts"), lead: true },
+      { name: "Confidential token", note: "The ERC-7984 interface with balance handles and operators. A simulation, not real encryption.", url: gh("erc7984-confidential-fungible-token") },
+      { name: "Collateralised lending", note: "Deposit, borrow, repay and liquidate against an oracle price.", url: gh("collaterized-lending") },
+      { name: "Yield vault", note: "An ERC-4626 style vault whose shares grow as yield arrives.", url: gh("erc4626-yield-vault") },
+      { name: "Token launchpad", note: "A timed token sale, with claims after it ends. 40 tests.", url: gh("erc20-token-launchpad") },
+      { name: "Vesting vault", note: "Linear release with a cliff, and optional revocation.", url: gh("erc20-token-vesting-vault") },
+      { name: "Multisig payroll", note: "Owners sign off-chain with EIP-712, and anyone can submit.", url: gh("eip712-multisig-payroll") },
+      { name: "DAO treasury", note: "Token voting, a quorum and a timelock before funds move.", url: gh("dao-treasury-governance") },
+      { name: "Milestone crowdfunding", note: "Money is released stage by stage, or refunded.", url: gh("milestone-crowdfunding") },
+      { name: "NFT marketplace", note: "Fixed-price sales with royalties, without taking custody.", url: gh("erc721-nft-marketplace") },
+      { name: "Merkle NFT minter", note: "An allowlist sale proven with a Merkle root.", url: gh("merkle-nft-minter") },
+      { name: "On-chain NFT", note: "Artwork and metadata stored in contract bytecode.", url: gh("laughter-onchain-nft") },
+      { name: "dApp frontends", note: "Staking, prediction market, crowdfunding and student portal interfaces.", url: gh("dapp-frontend-integration") },
     ],
   },
   {
@@ -113,7 +143,7 @@ export const education = [
   },
 ];
 
-/** Split by how well I know it, so the list stays honest. */
+/** Tools I have used in real projects. What I am still studying is in `learning`. */
 export const skills = [
   {
     title: "Frontend",
@@ -129,11 +159,5 @@ export const skills = [
     title: "Backend and tooling",
     lead: "Enough of the server to ship the whole product.",
     items: ["Node.js", "Axum", "PostgreSQL", "Supabase", "Firebase", "Sanity", "MCP servers", "GitHub Actions", "Vercel"],
-  },
-  {
-    title: "Still learning",
-    lead: "I use some of these in projects, but I would not call myself an expert yet.",
-    exploring: true,
-    items: ["Zero-knowledge circuits", "Fully homomorphic encryption", "Post-quantum signatures", "Account abstraction", "Ethereum client internals", "Rust systems work"],
   },
 ];

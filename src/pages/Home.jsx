@@ -4,14 +4,10 @@ import Ext from "../components/Ext";
 import { Icon, socialIcon } from "../components/Icons";
 import ProjectIndex from "../components/ProjectIndex";
 import ColourShot from "../components/ColourShot";
-import Matrix from "../components/Matrix";
 import PullLattice from "../components/PullLattice";
 import { highlights, prUrl, pulls, repoCount } from "../data/openSource";
-import { capabilities, education, experience, person, skills, socials } from "../data/profile";
+import { capabilities, education, experience, learning, person, skills, socials } from "../data/profile";
 import { frontend, projects } from "../data/projects";
-import { KEY, encrypt } from "../lib/hillCipher";
-
-const [mark] = encrypt("IM").blocks;
 
 function Hero() {
   return (
@@ -116,37 +112,51 @@ function About() {
           <h2 data-reveal>About<br /><em>me.</em></h2>
           <p className="about-lead" data-reveal>I&apos;m Isaac, a software engineer in Lagos. I started in frontend, and now I build the smart contracts, backends and agent tools behind the interface.</p>
         </div>
-        <div className="about-cipher" data-reveal>
-          <div className="equation" role="img" aria-label={`The key matrix times the letters I and M gives ${mark.output[0]} and ${mark.output[1]}`}>
-            <Matrix rows={KEY} />
-            <Matrix rows={[...mark.input].map((l) => [l])} />
-            <span>=</span>
-            <Matrix rows={[...mark.output].map((l) => [l])} />
-            <small>mod 26</small>
-          </div>
-          <p>I studied Mathematics at the University of Lagos. My final-year project was the Hill cipher, which hides a message by multiplying it with a key matrix. The mark at the top of this page runs one.</p>
-        </div>
-        <div className="principles">
-          <div data-reveal>
-            <p>It still shapes how I work:</p>
-            <p className="principle">Find what must always be true, then build so it stays true.</p>
-          </div>
-          <div data-reveal>
-            <p>With AI agents I hold one more rule:</p>
-            <p className="principle">Intelligence is not authority.</p>
-            <p>An agent can suggest. A person, or a contract with hard limits, decides.</p>
+        <div className="about-row" data-reveal>
+          <h3>Background</h3>
+          <div>
+            <p className="about-school">University of Lagos</p>
+            <p>B.Sc. Mathematics, 2026</p>
+            <p className="about-project">
+              <span>Final-year project</span>
+              Analysis of Matrix Invertibility and its Application in Encryption and Decryption Systems using the Hill Cipher Method
+            </p>
           </div>
         </div>
-        <h3 className="small-heading can-heading" data-reveal>What I can do</h3>
-        <ul className="can">
-          {capabilities.map(({ title, text, proof: [label, href] }) => (
-            <li key={title} data-reveal>
-              <h4>{title}</h4>
-              <p>{text}</p>
-              <a href={href}>{label}<Icon.Right aria-hidden="true" /></a>
-            </li>
-          ))}
-        </ul>
+
+        <div className="about-row" data-reveal>
+          <h3>What I do</h3>
+          <ul className="can">
+            {capabilities.map(({ title, text, proof: [label, href] }) => (
+              <li key={title}>
+                <h4>{title}</h4>
+                <p>{text}</p>
+                <a href={href}>{label}<Icon.Right aria-hidden="true" /></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="about-row" data-reveal>
+          <h3>How I work</h3>
+          <div className="principles">
+            <div>
+              <p className="principle">Find what must always be true, then build so it stays true.</p>
+              <p>That habit comes from Mathematics. It is how I think about interfaces, contracts and everything between them.</p>
+            </div>
+            <div>
+              <p className="principle">Intelligence is not authority.</p>
+              <p>An AI agent can suggest. A person, or a contract with hard limits, decides.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="about-row" data-reveal>
+          <h3>What I&apos;m still figuring out</h3>
+          <ul className="can">
+            {learning.map(({ title, text }) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -158,7 +168,7 @@ function Skills() {
       <h2 className="small-heading" data-reveal>The tools I use</h2>
       <dl className="skills">
         {skills.map((group) => (
-          <div key={group.title} className={group.exploring ? "skill-row is-exploring" : "skill-row"} data-reveal>
+          <div key={group.title} className="skill-row" data-reveal>
             <dt>{group.title}<span>{group.lead}</span></dt>
             <dd>{group.items.map((item) => <span key={item}>{item}</span>)}</dd>
           </div>
@@ -181,6 +191,18 @@ function Entries({ items }) {
           <div className="entry-body">
             <p>{item.summary}</p>
             {item.points.length > 0 && <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+            {item.builds && (
+              <>
+                <h4>What I built in training</h4>
+                <ul className="builds">
+                  {item.builds.map((build) => (
+                    <li key={build.name} className={build.lead ? "is-lead" : undefined}>
+                      <Ext href={build.url}><b>{build.name}<Icon.Out aria-hidden="true" /></b><span>{build.note}</span></Ext>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             {item.tags && <p className="stack">{item.tags.join(", ")}</p>}
           </div>
         </li>
