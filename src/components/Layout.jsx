@@ -7,8 +7,9 @@ import { person, socials } from "../data/profile";
 
 const nav = [
   { label: "Work", href: "/work" },
-  { label: "Open source", href: "/open-source" },
   { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Open source", href: "/open-source" },
   { label: "Résumé", href: "/resume" },
 ];
 

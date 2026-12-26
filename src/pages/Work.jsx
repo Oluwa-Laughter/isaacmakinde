@@ -1,5 +1,6 @@
 import Ext from "../components/Ext";
 import { Icon } from "../components/Icons";
+import { morph } from "../components/morph";
 import { frontend, projects } from "../data/projects";
 
 export default function Work() {
@@ -12,8 +13,8 @@ export default function Work() {
       <section className="shell work-grid" aria-label="Case studies">
         {projects.map((project) => (
           <article key={project.slug} data-reveal>
-            <a href={`/work/${project.slug}`}>
-              <span className="work-shot"><img src={project.image.small} srcSet={`${project.image.small} 720w, ${project.image.src} 1360w`} sizes={project === projects[0] ? "100vw" : "(max-width: 600px) 100vw, 50vw"} alt={project.image.alt} width="720" height="450" loading="lazy" decoding="async" /></span>
+            <a href={`/work/${project.slug}`} onClick={(event) => morph(event.currentTarget.querySelector(".work-shot"))}>
+              <span className="work-shot mono"><img src={project.image.small} srcSet={`${project.image.small} 720w, ${project.image.src} 1360w`} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw" alt={project.image.alt} width="720" height="450" loading="lazy" decoding="async" /></span>
               <h2>{project.name}</h2>
               <p>{project.line}</p>
               <p className="stack">{project.status}</p>

@@ -149,13 +149,7 @@ export default function CipherMark() {
       <div className="cipher-ring cipher-ring--a" aria-hidden="true" />
       <div className="cipher-ring cipher-ring--b" aria-hidden="true" />
       <canvas ref={canvas} className="cipher-canvas" role="img" aria-label="Isaac Makinde's IM monogram, drawn as a grid of small squares" />
-      <div className="cipher-bar">
-        <span className="cipher-key" role="img" aria-label="Key matrix 1 1, 1 2, mod 48">
-          <span className="matrix" aria-hidden="true"><i>1</i><i>1</i><i>1</i><i>2</i></span>
-          <span aria-hidden="true">mod {N}</span>
-        </span>
-        <button type="button" onClick={toggle} aria-disabled={busy}>{locked ? "Decrypt" : "Encrypt"}</button>
-      </div>
+      <button type="button" className="cipher-button" onClick={toggle} aria-disabled={busy}>{locked ? "Decrypt" : "Encrypt"}</button>
     </div>
   );
 }

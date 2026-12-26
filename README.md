@@ -35,7 +35,7 @@ I also have [77 merged pull requests](https://isaacmakinde.xyz/open-source) acro
 
 The portfolio is React and Vite, with every page prerendered to static HTML. There is no framework server. The one dynamic piece is a Vercel Function for the contact form.
 
-The monogram on the home page is a working Hill cipher, the subject of my final-year project. Each square's position is multiplied by the matrix `[1 1; 1 2]` modulo 48. The determinant is 1, so an inverse exists and every square finds its way back. The code is in [`src/components/CipherMark.jsx`](src/components/CipherMark.jsx).
+The monogram on the home page is a working Hill cipher, the subject of my final-year project. Each square is moved by an invertible matrix, so the inverse brings every square back to where it started. The code is in [`src/components/CipherMark.jsx`](src/components/CipherMark.jsx).
 
 ### Run it
 

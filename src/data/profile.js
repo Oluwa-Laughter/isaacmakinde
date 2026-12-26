@@ -13,36 +13,97 @@ export const socials = [
   { name: "Telegram", url: "https://t.me/isaacmakinde" },
 ];
 
+/** What I can take on, each with somewhere to see it. */
+export const capabilities = [
+  {
+    title: "Build the interface",
+    text: "Take a Figma file or a rough idea to a fast, accessible app in React and Next.js, with the states, forms and animation worked out.",
+    proof: ["See the frontend work", "/#interfaces"],
+  },
+  {
+    title: "Write and test contracts",
+    text: "Vaults, escrow, governance and signed quotes in Solidity, Soroban or Clarity, with unit, fuzz and invariant tests.",
+    proof: ["See Kudex", "/work/kudex"],
+  },
+  {
+    title: "Connect the two",
+    text: "Wallet sign-in, signatures, transaction states and network changes, handled so people always know what they are signing.",
+    proof: ["See HashGuard", "/work/hashguard"],
+  },
+  {
+    title: "Design for privacy",
+    text: "Work out what a system reveals and to whom, then build tools and flows that reveal less. Mostly on Zcash and Stellar.",
+    proof: ["See Zerynex", "/work/zerynex"],
+  },
+  {
+    title: "Give AI agents limits",
+    text: "Connect agents over MCP so they can research and propose, while a person or a contract keeps the power to spend.",
+    proof: ["See PrigenFi", "/work/prigenfi"],
+  },
+  {
+    title: "Ship the backend too",
+    text: "APIs in Node.js or Rust, PostgreSQL, sessions, webhooks and CI, so a product can go live without waiting on another team.",
+    proof: ["See StealthBridge", "/work/stealthbridge"],
+  },
+];
+
 export const experience = [
   {
-    company: "Lumina", role: "Frontend Engineer", time: "May 2026 to Oct 2026",
-    summary: "Built the customer and installer sides of a clean-energy platform for Nigerian households and small businesses: onboarding, appliance load assessment, system sizing and financing.",
-    tags: ["Next.js", "TypeScript", "TanStack Query", "Zod"],
+    company: "Lumina", role: "Frontend Engineer", time: "May 2026 to Oct 2026", place: "Lagos, Nigeria",
+    summary: "A clean-energy platform that helps Nigerian households and small businesses work out their energy needs, choose a solar and inverter system, and pay for it over time.",
+    points: [
+      "Built the multi-step customer journey: onboarding, appliance load assessment, energy analysis, system sizing and financing.",
+      "Built the customer dashboard and the workflows installers use.",
+      "Designed the application architecture around PostgreSQL, Prisma, Redis and BullMQ for customer records, installer matching and background jobs.",
+      "Added type-safe validation for identity, location, financial and installation data.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod"],
   },
   {
-    company: "Komtal Business Consult", role: "Frontend Engineer", time: "Aug 2025 to Nov 2026",
-    summary: "Built komtal.com.ng from scratch, moved it to Next.js 15 and React 19, and wired in Sanity so the team can manage their own content.",
-    tags: ["Next.js", "React", "Sanity", "Framer Motion"],
+    company: "Komtal Business Consult", role: "Frontend Engineer", time: "Aug 2025 to Nov 2026", place: "Lagos, Nigeria",
+    link: "https://komtal.com.ng",
+    summary: "The website and platform for an African business-development firm, covering talent acquisition, consulting and company reviews.",
+    points: [
+      "Built komtal.com.ng from scratch, and was responsible for the whole of it.",
+      "Led the move to Next.js 15 with the App Router and React 19.",
+      "Built accessible, animated components for talent search, registration forms and company profiles.",
+      "Connected Sanity to the blog, talent and company registration, and reviews, so the team can edit content without a developer.",
+    ],
+    tags: ["Next.js 15", "React 19", "TypeScript", "Sanity", "Radix UI", "Framer Motion"],
   },
   {
-    company: "Freelance", role: "Frontend Developer", time: "Since Sep 2023",
-    summary: "Shipped more than ten responsive projects from Figma to production, connecting third-party APIs, Supabase and Firebase.",
-    tags: ["React", "JavaScript", "Tailwind CSS", "REST APIs"],
+    company: "Freelance", role: "Frontend Developer", time: "Sep 2023 to present", place: "Remote",
+    summary: "Client and personal projects, taken from Figma to production.",
+    points: [
+      "Designed and shipped more than ten responsive projects on Vercel and Netlify.",
+      "Connected Supabase, Firebase and third-party APIs, with clear loading and error states.",
+      "Improved load times with lazy loading, code splitting and image optimisation.",
+    ],
+    tags: ["React", "JavaScript", "Tailwind CSS", "Supabase", "Firebase"],
   },
 ];
 
 export const education = [
   {
-    title: "B.Sc. Mathematics", place: "University of Lagos", time: "2026",
-    note: "Final-year project: matrix invertibility and its application in encryption and decryption with the Hill cipher.",
+    company: "University of Lagos", role: "B.Sc. Mathematics", time: "2026", place: "Lagos, Nigeria",
+    summary: "Final-year project: Analysis of Matrix Invertibility and its Application in Encryption and Decryption Systems using the Hill Cipher Method.",
+    points: [
+      "Coursework in Python programming, data structures and algorithms, mathematical modelling, calculus and analysis.",
+      "Member of Google Developer Group on Campus, Microsoft Learn Student Ambassadors and the mathematical sciences students' association, NAMSSN.",
+    ],
   },
   {
-    title: "Web3Bridge", place: "Web2 to Web3 cohorts", time: "Training",
-    note: "Solidity, Foundry, Ethereum architecture, elliptic curves and signatures.",
+    company: "Web3Bridge", role: "Web2 Beginner, Web2 Advanced, then the Web3 cohort", time: "Training",
+    summary: "The full path, from web fundamentals to Ethereum development.",
+    points: [
+      "Solidity, Foundry, factory contracts, events and connecting contracts to a frontend with Ethers.js.",
+      "Ethereum architecture, elliptic curves, signatures and the mathematics underneath them.",
+    ],
   },
   {
-    title: "Cyfrin Updraft", place: "Blockchain Basics, Foundry Fundamentals", time: "Training",
-    note: "Contract development and testing with Foundry.",
+    company: "Cyfrin Updraft", role: "Blockchain Basics and Foundry Fundamentals", time: "Training",
+    summary: "Developing, testing and deploying contracts with Foundry.",
+    points: [],
   },
 ];
 

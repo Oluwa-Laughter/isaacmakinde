@@ -3,12 +3,11 @@ import ContactForm from "../components/ContactForm";
 import Ext from "../components/Ext";
 import { Icon, socialIcon } from "../components/Icons";
 import ProjectIndex from "../components/ProjectIndex";
+import ColourShot from "../components/ColourShot";
 import PullLattice from "../components/PullLattice";
 import { highlights, prUrl, pulls, repoCount } from "../data/openSource";
-import { education, experience, person, skills, socials } from "../data/profile";
+import { capabilities, education, experience, person, skills, socials } from "../data/profile";
 import { frontend, projects } from "../data/projects";
-
-const [lead, ...rest] = projects;
 
 function Hero() {
   return (
@@ -47,26 +46,7 @@ function Systems() {
           <h2>Blockchain, privacy<br /><em>and agents.</em></h2>
           <p>Nine systems I designed or built. Each one has a page that says what works, what does not yet, and which network it runs on.</p>
         </header>
-        <article className="lead" data-reveal>
-          <a className="lead-image" href={`/work/${lead.slug}`} aria-label={`${lead.name} case study`}>
-            <img src={lead.image.src} alt={lead.image.alt} width="1360" height="850" loading="lazy" decoding="async" />
-          </a>
-          <div className="lead-copy">
-            <div>
-              <h3><a href={`/work/${lead.slug}`}>{lead.name}</a></h3>
-              <p className="lead-status">{lead.status}</p>
-            </div>
-            <div>
-              <p>{lead.summary}</p>
-              <div className="links">
-                <a href={`/work/${lead.slug}`}>Case study <Icon.Right aria-hidden="true" /></a>
-                <Ext href={lead.links.live}>Live app <Icon.Out aria-hidden="true" /></Ext>
-                <Ext href={lead.links.source}>Source <Icon.GitHub aria-hidden="true" /></Ext>
-              </div>
-            </div>
-          </div>
-        </article>
-        <ProjectIndex items={rest} />
+        <ProjectIndex items={projects} />
       </div>
     </section>
   );
@@ -82,9 +62,7 @@ function Interfaces() {
       <div className="gallery">
         {frontend.map((project) => (
           <article key={project.name} className="gallery-item" data-reveal>
-            <Ext href={project.live} className="gallery-shot" aria-label={`${project.name}, live site`}>
-              <img src={project.image} alt={`${project.name} interface`} width="640" height={project.height} loading="lazy" decoding="async" />
-            </Ext>
+            <ColourShot project={project} />
             <div className="gallery-title">
               <h3>{project.name}</h3>
               <div className="links">
@@ -130,13 +108,25 @@ function OpenSource() {
 function About() {
   return (
     <section id="about" className="tint">
-      <div className="shell about">
-        <h2 data-reveal>Curiosity<br />meets <em>craft.</em></h2>
-        <div className="about-copy" data-reveal>
-          <p>I studied Mathematics at the University of Lagos. My final-year project was the Hill cipher, which hides a message by multiplying it with a matrix. The mark at the top of this page runs one.</p>
-          <p>That is still how I work. Name the thing, find what must always be true, then build so it stays true. In frontend it means states that cannot contradict each other. In contracts it means money that cannot go missing.</p>
-          <p>Lately I build with AI agents, and I hold one rule: intelligence is not authority. An agent can research and suggest. A person, or a contract with hard limits, decides.</p>
+      <div className="shell">
+        <div className="about">
+          <h2 data-reveal>About<br /><em>me.</em></h2>
+          <div className="about-copy" data-reveal>
+            <p>I&apos;m Isaac, a software engineer in Lagos. I began in frontend, and I now build the contracts, backends and agent tools behind the interface as well.</p>
+            <p>I studied Mathematics at the University of Lagos. My final-year project was the Hill cipher, which hides a message by multiplying it with a matrix. The mark at the top of this page runs one.</p>
+            <p>It still shapes how I work: find what must always be true, then build so it stays true. With AI agents I hold one more rule, that intelligence is not authority. An agent can suggest. A person, or a contract with hard limits, decides.</p>
+          </div>
         </div>
+        <h3 className="small-heading can-heading" data-reveal>What I can do</h3>
+        <ul className="can">
+          {capabilities.map(({ title, text, proof: [label, href] }) => (
+            <li key={title} data-reveal>
+              <h4>{title}</h4>
+              <p>{text}</p>
+              <a href={href}>{label}<Icon.Right aria-hidden="true" /></a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -145,7 +135,7 @@ function About() {
 function Skills() {
   return (
     <section id="skills" className="section shell">
-      <h2 className="small-heading" data-reveal>What I work with</h2>
+      <h2 className="small-heading" data-reveal>The tools I use</h2>
       <dl className="skills">
         {skills.map((group) => (
           <div key={group.title} className={group.exploring ? "skill-row is-exploring" : "skill-row"} data-reveal>
@@ -158,26 +148,46 @@ function Skills() {
   );
 }
 
-function Path() {
+function Entries({ items }) {
+  return (
+    <ul className="entries">
+      {items.map((item) => (
+        <li key={item.company} data-reveal>
+          <div className="entry-head">
+            <h3>{item.link ? <Ext href={item.link}>{item.company}<Icon.Out aria-hidden="true" /></Ext> : item.company}</h3>
+            <p>{item.role}</p>
+            <p className="entry-meta">{item.time}{item.place && <><br />{item.place}</>}</p>
+          </div>
+          <div className="entry-body">
+            <p>{item.summary}</p>
+            {item.points.length > 0 && <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+            {item.tags && <p className="stack">{item.tags.join(", ")}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Experience() {
   return (
     <section id="experience" className="section shell after-list">
-      <h2 className="small-heading" data-reveal>Where I&apos;ve worked and learned</h2>
-      <ul className="path">
-        {experience.map((job) => (
-          <li key={job.company} data-reveal>
-            <span className="path-time">{job.time}</span>
-            <div><h3>{job.company}</h3><p className="path-role">{job.role}</p></div>
-            <div><p>{job.summary}</p><p className="stack">{job.tags.join(", ")}</p></div>
-          </li>
-        ))}
-        {education.map((item) => (
-          <li key={item.title} data-reveal>
-            <span className="path-time">{item.time}</span>
-            <div><h3>{item.title}</h3><p className="path-role">{item.place}</p></div>
-            <div><p>{item.note}</p></div>
-          </li>
-        ))}
-      </ul>
+      <header className="heading" data-reveal>
+        <h2>Experience</h2>
+        <p>Where I have worked, and what I was responsible for.</p>
+      </header>
+      <Entries items={experience} />
+    </section>
+  );
+}
+
+function Education() {
+  return (
+    <section id="education" className="section shell after-list">
+      <header className="heading" data-reveal>
+        <h2>Education<br /><em>and training.</em></h2>
+      </header>
+      <Entries items={education} />
     </section>
   );
 }
@@ -200,5 +210,5 @@ function Contact() {
 }
 
 export default function Home() {
-  return <><Hero /><Systems /><Interfaces /><OpenSource /><About /><Skills /><Path /><Contact /></>;
+  return <><Hero /><About /><Systems /><Interfaces /><OpenSource /><Skills /><Experience /><Education /><Contact /></>;
 }
