@@ -14,6 +14,7 @@ export function renderPage(route) {
     `<title>${esc(route.title)}</title>`,
     `<meta name="description" content="${esc(route.description)}" />`,
     route.noindex ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${url}" />`,
+    route.path === "/" ? `<meta name="google-site-verification" content="ZOPn84m3bEJBXzNonz5C2A8xJyfyQ4XcRcaD1hpzkCM" />` : "",
     `<meta property="og:site_name" content="Isaac Makinde" />`,
     `<meta property="og:locale" content="en_GB" />`,
     `<meta property="og:type" content="${route.type || "website"}" />`,
