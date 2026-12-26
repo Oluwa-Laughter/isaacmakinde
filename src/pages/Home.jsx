@@ -15,7 +15,7 @@ function Hero() {
     <section className="hero shell">
       <div className="hero-content">
         <h1>
-          <span className="hero-name"><b>Isaac Makinde ·</b> <b>Software Engineer ·</b> <b>Available worldwide</b></span>
+          <span className="hero-name"><b>Isaac Makinde ·</b> <b>Software Engineer ·</b> <b>Lagos and worldwide</b></span>
           <span className="line"><span>From interface</span></span>
           <span className="line"><em>to protocol.</em></span>
         </h1>
