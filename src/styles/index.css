@@ -347,7 +347,7 @@ main:focus { outline: none; }
   .mobile-links { display: flex; flex-direction: column; overflow: hidden; padding-inline: 32px; }
   .mobile-links a { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-top: 1px solid var(--line); font-size: 20px; font-weight: 550; }
   .mobile-links a:last-child { margin-bottom: 16px; }
-  .hero { grid-template-columns: 1fr; min-height: 0; gap: 52px; padding-block: 60px 72px; }
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 52px; padding-block: 60px 72px; }
   .hero h1 { font-size: clamp(34px, 12vw, 104px); }
   .cipher-wrap { justify-self: stretch; max-width: 560px; }
   .index { display: block; }
