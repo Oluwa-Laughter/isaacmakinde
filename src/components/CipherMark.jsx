@@ -1,155 +1,208 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import Matrix from "./Matrix";
+import { N, pairCells } from "../lib/glyphs";
+import { KEY, MODULUS, decrypt, encrypt } from "../lib/hillCipher";
 
-/**
- * The IM monogram, encrypted and decrypted with a Hill cipher.
- *
- * Each cell sits at (x, y) on an N by N grid. The key K = [1 1; 1 2] has
- * determinant 1, so it is invertible mod N: encrypting moves every cell to
- * K(x, y) mod N, no two cells collide, and the inverse brings them all home.
- * K factors into two shears, which is what you see: rows slide, then columns.
- */
-const N = 48;
-const ROUNDS = 2;
-const mod = (v) => ((v % N) + N) % N;
+const INITIALS = "IM";
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const clamp = (t) => Math.max(0, Math.min(1, t));
+const column = (values) => values.map((v) => [v]);
 
-function monogram() {
-  const c = document.createElement("canvas");
-  c.width = c.height = N;
-  const g = c.getContext("2d", { willReadFrequently: true });
-  g.fillStyle = "#000";
-  g.fillRect(7, 13, 7, 22);
-  g.beginPath();
-  [[17, 13], [24, 13], [29.5, 25], [35, 13], [42, 13], [42, 35], [35.5, 35], [35.5, 22.5], [31.4, 32], [27.6, 32], [23.5, 22.5], [23.5, 35], [17, 35]]
-    .forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-  g.closePath();
-  g.fill();
-  const { data } = g.getImageData(0, 0, N, N);
-  const cells = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (data[(y * N + x) * 4 + 3] > 120) cells.push([x, y]);
-  return cells;
+/** Pairs up the cells of two letter pairs, so every square has somewhere to go. */
+function pairUp(from, to) {
+  const count = Math.max(from.length, to.length);
+  return Array.from({ length: count }, (_, i) => [
+    from[Math.floor((i * from.length) / count)],
+    to[Math.floor((i * to.length) / count)],
+    i / count,
+  ]);
 }
 
-const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
-const encryptOnce = ([x, y]) => { const u = mod(x + y); return [u, mod(u + y)]; };
+function Working({ block }) {
+  const [[a, b], [c, d]] = KEY;
+  const [x, y] = block.values;
+  const [p, q] = block.product;
+  const [r, s] = block.reduced;
+  const spoken = `${a} times ${x} plus ${b} times ${y} is ${p}, which leaves ${r} modulo ${MODULUS}. ${c} times ${x} plus ${d} times ${y} is ${q}, which leaves ${s}.`;
+  return (
+    <span className="working" role="img" aria-label={spoken}>
+      <Matrix rows={KEY} />
+      <Matrix rows={column(block.values)} />
+      <span>=</span>
+      <Matrix rows={column(block.product)} />
+      <span>mod {MODULUS} =</span>
+      <Matrix rows={column(block.reduced)} />
+    </span>
+  );
+}
 
+/**
+ * The IM mark, and a working Hill cipher. The squares always spell the letters
+ * being worked on: a pair goes in, KEY multiplies it, and the squares move to
+ * the pair that comes out. The arithmetic is in lib/hillCipher.js.
+ */
 export default function CipherMark() {
   const canvas = useRef(null);
-  const state = useRef({ cells: null, raf: 0, pointer: null, frame: null });
-  const [locked, setLocked] = useState(false);
+  const live = useRef({ pair: null, cells: [], raf: 0, run: 0, pointer: null });
   const [ready, setReady] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [text, setText] = useState(INITIALS);
+  const [phase, setPhase] = useState("idle"); // idle, running, done, error
+  const [block, setBlock] = useState(null);
+  const [cipher, setCipher] = useState("");
+  const [result, setResult] = useState(null);
 
-  const draw = useCallback((axis = null, shift = 0) => {
+  const draw = useCallback(() => {
     const el = canvas.current;
-    const s = state.current;
-    if (!el || !s.cells) return;
-    s.frame = [axis, shift];
+    if (!el) return;
+    const { cells, pointer } = live.current;
     const g = el.getContext("2d");
-    const size = el.width;
-    const unit = size / N;
-    g.clearRect(0, 0, size, size);
+    const unit = el.width / N;
+    g.clearRect(0, 0, el.width, el.height);
     g.fillStyle = getComputedStyle(el).color;
-    for (const [x, y] of s.cells) {
-      let px = x, py = y;
-      if (axis === "x") px = mod(x + shift * y);
-      if (axis === "y") py = mod(y + shift * x);
-      let k = 0.84;
-      if (s.pointer) {
-        const d = Math.hypot(px + 0.5 - s.pointer[0], py + 0.5 - s.pointer[1]);
-        if (d < 7) k *= 0.28 + 0.72 * (d / 7);
-      }
-      const w = unit * k, o = (unit - w) / 2;
-      g.fillRect(px * unit + o, py * unit + o, w, w);
-      // A cell crossing the edge is drawn on both sides, as the maths says.
-      if (px > N - 1) g.fillRect((px - N) * unit + o, py * unit + o, w, w);
-      if (py > N - 1) g.fillRect(px * unit + o, (py - N) * unit + o, w, w);
+    for (const [x, y] of cells) {
+      const d = pointer ? Math.hypot(x + 0.5 - pointer[0], y + 0.5 - pointer[1]) : 7;
+      const w = unit * 0.84 * (d < 7 ? 0.28 + 0.72 * (d / 7) : 1);
+      const o = (unit - w) / 2;
+      g.fillRect(x * unit + o, y * unit + o, w, w);
     }
   }, []);
 
-  const shear = useCallback((axis, dir, ms) => new Promise((done) => {
-    const s = state.current;
+  const show = useCallback((pair, ms = 0) => new Promise((done) => {
+    const s = live.current;
+    cancelAnimationFrame(s.raf);
+    const to = pairCells(pair);
+    const settle = () => { s.pair = pair; s.cells = to; draw(); done(); };
+    if (!ms || !s.pair || s.pair === pair) { settle(); return; }
+    const moves = pairUp(pairCells(s.pair), to);
     const start = performance.now();
     const tick = (now) => {
-      const t = Math.min(1, (now - start) / ms);
-      if (t < 1) {
-        draw(axis, dir * ease(t));
-        s.raf = requestAnimationFrame(tick);
-        return;
-      }
-      s.cells = s.cells.map(([x, y]) => (axis === "x" ? [mod(x + dir * y), y] : [x, mod(y + dir * x)]));
+      const t = (now - start) / ms;
+      if (t >= 1) { settle(); return; }
+      // Across the row first, then down the column, with a slight wave.
+      s.cells = moves.map(([[ax, ay], [bx, by], wave]) => {
+        const local = clamp(t * 1.3 - wave * 0.3);
+        return [ax + (bx - ax) * ease(clamp(local * 1.8)), ay + (by - ay) * ease(clamp(local * 1.8 - 0.8))];
+      });
       draw();
-      done();
+      s.raf = requestAnimationFrame(tick);
     };
     s.raf = requestAnimationFrame(tick);
   }), [draw]);
 
-  const run = useCallback(async (encrypt, ms = 620) => {
-    setBusy(true);
-    for (let i = 0; i < ROUNDS; i++) {
-      if (encrypt) { await shear("x", 1, ms); await shear("y", 1, ms); }
-      else { await shear("y", -1, ms); await shear("x", -1, ms); }
-    }
-    setLocked(encrypt);
-    setBusy(false);
-  }, [shear]);
-
   useEffect(() => {
-    const s = state.current;
+    const s = live.current;
     const el = canvas.current;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const plain = monogram();
-    let timer;
-
+    let alive = true;
     const fit = () => {
       const size = Math.round(el.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
       if (size && el.width !== size) el.width = el.height = size;
-      draw(...(s.frame || []));
-    };
-
-    s.cells = plain;
-    if (!still) {
-      for (let i = 0; i < ROUNDS; i++) s.cells = s.cells.map(encryptOnce);
-      setLocked(true);
-      timer = setTimeout(() => run(false, 560), 650);
-    }
-    fit();
-    setReady(true);
-
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    const mo = new MutationObserver(() => draw(...(s.frame || [])));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => { clearTimeout(timer); cancelAnimationFrame(s.raf); ro.disconnect(); mo.disconnect(); };
-  }, [draw, run]);
-
-  const toggle = () => {
-    if (busy) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const s = state.current;
-      s.cells = monogram();
-      if (!locked) for (let i = 0; i < ROUNDS; i++) s.cells = s.cells.map(encryptOnce);
       draw();
-      setLocked(!locked);
+    };
+    const ro = new ResizeObserver(fit);
+    const mo = new MutationObserver(draw);
+    ro.observe(el);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    // Arrive encrypted, then decrypt with the inverse key.
+    (async () => {
+      const run = ++s.run;
+      const secret = encrypt(INITIALS).output;
+      if (!reduced()) await document.fonts.load("800 30px Manrope").catch(() => {});
+      if (!alive || run !== s.run) return;
+      fit();
+      await show(reduced() ? INITIALS : secret);
+      setReady(true);
+      if (reduced()) return;
+      await wait(900);
+      if (alive && run === s.run) await show(decrypt(secret).output, 1100);
+    })();
+    return () => { alive = false; s.run++; cancelAnimationFrame(s.raf); ro.disconnect(); mo.disconnect(); };
+  }, [draw, show]);
+
+  const clear = (next) => {
+    live.current.run++;
+    setText(next);
+    setPhase("idle");
+    setBlock(null);
+    setCipher("");
+    setResult(null);
+  };
+
+  const submit = async (event) => {
+    event.preventDefault();
+    if (phase === "done" || phase === "running") {
+      clear(INITIALS);
+      show(INITIALS, reduced() ? 0 : 800);
       return;
     }
-    run(!locked);
+    const message = encrypt(text);
+    if (!message.blocks.length) { setPhase("error"); return; }
+
+    const s = live.current;
+    const run = ++s.run;
+    const still = reduced();
+    await document.fonts.load("800 30px Manrope").catch(() => {});
+    setPhase("running");
+    setCipher("");
+    for (const step of message.blocks) {
+      if (run !== s.run) return;
+      setBlock(step);
+      if (!still) {
+        await show(step.input, 420);
+        await wait(message.blocks.length > 1 ? 260 : 420);
+        if (run !== s.run) return;
+      }
+      await show(step.output, still ? 0 : 800);
+      if (run !== s.run) return;
+      setCipher((before) => before + step.output);
+      if (!still) await wait(280);
+    }
+    if (run !== s.run) return;
+    setResult(message);
+    setPhase("done");
   };
 
   const move = (event) => {
     if (event.pointerType !== "mouse") return;
     const box = canvas.current.getBoundingClientRect();
-    state.current.pointer = [((event.clientX - box.left) / box.width) * N, ((event.clientY - box.top) / box.height) * N];
-    if (!busy) draw();
+    live.current.pointer = [((event.clientX - box.left) / box.width) * N, ((event.clientY - box.top) / box.height) * N];
+    draw();
   };
-  const leave = () => { state.current.pointer = null; if (!busy) draw(); };
+  const leave = () => { live.current.pointer = null; draw(); };
+  const working = phase === "running" || phase === "done";
 
   return (
-    <div className={ready ? "cipher is-ready" : "cipher"} onPointerMove={move} onPointerLeave={leave}>
-      <div className="cipher-grid" aria-hidden="true" />
-      <div className="cipher-ring cipher-ring--a" aria-hidden="true" />
-      <div className="cipher-ring cipher-ring--b" aria-hidden="true" />
-      <canvas ref={canvas} className="cipher-canvas" role="img" aria-label="Isaac Makinde's IM monogram, drawn as a grid of small squares" />
-      <button type="button" className="cipher-button" onClick={toggle} aria-disabled={busy}>{locked ? "Decrypt" : "Encrypt"}</button>
+    <div className="cipher-wrap">
+      <div className="cipher">
+        <div className="cipher-stage" onPointerMove={move} onPointerLeave={leave}>
+          <div className="cipher-grid" aria-hidden="true" />
+          <div className="cipher-ring cipher-ring--a" aria-hidden="true" />
+          <div className="cipher-ring cipher-ring--b" aria-hidden="true" />
+          <canvas ref={canvas} className={ready ? "is-ready" : undefined} role="img" aria-label="The letters IM, for Isaac Makinde, drawn in small squares. They change to show each step of the cipher." />
+        </div>
+        <div className="cipher-read">
+          {phase === "idle" && <p id="cipher-help">This mark runs a Hill cipher. Encrypt my initials, or type a word of your own.</p>}
+          {phase === "error" && <p id="cipher-help" role="alert">Type at least one letter, A to Z.</p>}
+          {working && block && (
+            <>
+              <Working block={block} />
+              <p className="cipher-text"><span>{block.input} to {block.output}</span><b>{cipher}</b></p>
+            </>
+          )}
+        </div>
+        <form onSubmit={submit} noValidate>
+          <label className="sr-only" htmlFor="cipher-message">Message to encrypt</label>
+          <input id="cipher-message" value={text} maxLength={16} autoComplete="off" autoCapitalize="characters" spellCheck="false" enterKeyHint="go"
+            aria-invalid={phase === "error"} aria-describedby={working ? undefined : "cipher-help"} onChange={(event) => clear(event.target.value)} />
+          <button type="submit">{working ? "Reset" : "Encrypt"}</button>
+        </form>
+        <p className="sr-only" role="status">
+          {result && `${result.input} encrypts to ${result.output}.${result.padded ? " An X was added to fill the last pair." : ""}`}
+        </p>
+      </div>
+      <p className="cipher-note">{result?.padded ? "An X fills the last pair. A demo, not secure encryption." : "A demo of a classical cipher, not secure encryption."}</p>
     </div>
   );
 }

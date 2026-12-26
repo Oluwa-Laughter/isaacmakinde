@@ -93,7 +93,7 @@ export const education = [
     ],
   },
   {
-    company: "Web3Bridge", role: "Web2 Beginner, Web2 Advanced, then the Web3 cohort", time: "Training",
+    company: "Web3Bridge", role: "Web2 Beginner, Web2 Advanced and Web3", time: "Training",
     summary: "The full path, from web fundamentals to Ethereum development.",
     points: [
       "Solidity, Foundry, factory contracts, events and connecting contracts to a frontend with Ethers.js.",
@@ -101,9 +101,15 @@ export const education = [
     ],
   },
   {
-    company: "Cyfrin Updraft", role: "Blockchain Basics and Foundry Fundamentals", time: "Training",
-    summary: "Developing, testing and deploying contracts with Foundry.",
-    points: [],
+    company: "Cyfrin Updraft", role: "Blockchain Basics, Foundry Fundamentals and Advanced Foundry", time: "Training, completed",
+    summary: "The Solidity path from first principles to advanced protocol work, building and testing everything in Foundry.",
+    points: [
+      "Tokens and NFTs: ERC-20s, and ERC-721s with metadata stored on IPFS and fully on-chain.",
+      "DeFi: an overcollateralised stablecoin with price feeds and liquidations, tested with fuzzing and invariants.",
+      "Merkle airdrops, with proofs and signed claims so someone else can pay the gas.",
+      "Upgradeable contracts, account abstraction, and a DAO with on-chain governance.",
+      "Deployment scripts, forked-network tests, and an introduction to contract security.",
+    ],
   },
 ];
 
@@ -117,7 +123,7 @@ export const skills = [
   {
     title: "Smart contracts",
     lead: "Vaults, escrow, governance and signed quotes, tested before anything else.",
-    items: ["Solidity", "Foundry", "Hardhat", "Rust and Soroban", "Clarity", "OpenZeppelin", "Viem", "Wagmi", "Ethers.js"],
+    items: ["Solidity", "Foundry", "Rust", "Hardhat", "Soroban", "Clarity", "OpenZeppelin", "Viem", "Wagmi", "Ethers.js"],
   },
   {
     title: "Backend and tooling",

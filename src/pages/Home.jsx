@@ -4,26 +4,29 @@ import Ext from "../components/Ext";
 import { Icon, socialIcon } from "../components/Icons";
 import ProjectIndex from "../components/ProjectIndex";
 import ColourShot from "../components/ColourShot";
+import Matrix from "../components/Matrix";
 import PullLattice from "../components/PullLattice";
 import { highlights, prUrl, pulls, repoCount } from "../data/openSource";
 import { capabilities, education, experience, person, skills, socials } from "../data/profile";
 import { frontend, projects } from "../data/projects";
+import { KEY, encrypt } from "../lib/hillCipher";
+
+const [mark] = encrypt("IM").blocks;
 
 function Hero() {
   return (
     <section className="hero shell">
       <div className="hero-content">
         <h1>
-          <span className="hero-name">Isaac Makinde, software engineer</span>
+          <span className="hero-name"><b>Isaac Makinde</b> · <b>Software Engineer</b> · <b>Lagos, Nigeria</b></span>
           <span className="line"><span>From interface</span></span>
           <span className="line"><em>to protocol.</em></span>
         </h1>
         <p className="hero-lede">
-          I started in frontend and followed the problems down: smart contracts, privacy tools, and AI agents that have to ask first.
-          I still care how it feels to use.
+          I started in frontend engineering and followed the systems behind the interface to backends, smart contracts, privacy tools and AI agent tools. I build with clear boundaries, and still care about how the whole thing feels to use.
         </p>
         <div className="hero-buttons">
-          <a className="button button-primary" href="#systems">See the work <Icon.Right aria-hidden="true" /></a>
+          <a className="button button-primary" href="#systems">Explore selected work <Icon.Right aria-hidden="true" /></a>
           <a className="button button-outline" href="/resume">Résumé <Icon.Right aria-hidden="true" /></a>
         </div>
         <ul className="hero-social">
@@ -111,10 +114,27 @@ function About() {
       <div className="shell">
         <div className="about">
           <h2 data-reveal>About<br /><em>me.</em></h2>
-          <div className="about-copy" data-reveal>
-            <p>I&apos;m Isaac, a software engineer in Lagos. I began in frontend, and I now build the contracts, backends and agent tools behind the interface as well.</p>
-            <p>I studied Mathematics at the University of Lagos. My final-year project was the Hill cipher, which hides a message by multiplying it with a matrix. The mark at the top of this page runs one.</p>
-            <p>It still shapes how I work: find what must always be true, then build so it stays true. With AI agents I hold one more rule, that intelligence is not authority. An agent can suggest. A person, or a contract with hard limits, decides.</p>
+          <p className="about-lead" data-reveal>I&apos;m Isaac, a software engineer in Lagos. I started in frontend, and now I build the smart contracts, backends and agent tools behind the interface.</p>
+        </div>
+        <div className="about-cipher" data-reveal>
+          <div className="equation" role="img" aria-label={`The key matrix times the letters I and M gives ${mark.output[0]} and ${mark.output[1]}`}>
+            <Matrix rows={KEY} />
+            <Matrix rows={[...mark.input].map((l) => [l])} />
+            <span>=</span>
+            <Matrix rows={[...mark.output].map((l) => [l])} />
+            <small>mod 26</small>
+          </div>
+          <p>I studied Mathematics at the University of Lagos. My final-year project was the Hill cipher, which hides a message by multiplying it with a key matrix. The mark at the top of this page runs one.</p>
+        </div>
+        <div className="principles">
+          <div data-reveal>
+            <p>It still shapes how I work:</p>
+            <p className="principle">Find what must always be true, then build so it stays true.</p>
+          </div>
+          <div data-reveal>
+            <p>With AI agents I hold one more rule:</p>
+            <p className="principle">Intelligence is not authority.</p>
+            <p>An agent can suggest. A person, or a contract with hard limits, decides.</p>
           </div>
         </div>
         <h3 className="small-heading can-heading" data-reveal>What I can do</h3>

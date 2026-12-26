@@ -23,7 +23,7 @@ I also have [77 merged pull requests](https://isaacmakinde.xyz/open-source) acro
 ## What I work with
 
 - **Frontend:** TypeScript, React, Next.js, Tailwind CSS, Framer Motion, TanStack Query
-- **Smart contracts:** Solidity, Foundry, Rust with Soroban, Clarity, Viem, Wagmi
+- **Smart contracts:** Solidity, Foundry, Rust, Soroban, Clarity, Viem, Wagmi
 - **Backend and tooling:** Node.js, Axum, PostgreSQL, Supabase, MCP servers, GitHub Actions
 - **Still learning:** zero-knowledge circuits, homomorphic encryption, account abstraction, Ethereum client internals
 
@@ -35,7 +35,7 @@ I also have [77 merged pull requests](https://isaacmakinde.xyz/open-source) acro
 
 The portfolio is React and Vite, with every page prerendered to static HTML. There is no framework server. The one dynamic piece is a Vercel Function for the contact form.
 
-The monogram on the home page is a working Hill cipher, the subject of my final-year project. Each square is moved by an invertible matrix, so the inverse brings every square back to where it started. The code is in [`src/components/CipherMark.jsx`](src/components/CipherMark.jsx).
+The mark on the home page is a working Hill cipher, the subject of my final-year project. Letters become numbers, each pair is multiplied by `[[3, 3], [2, 5]]` modulo 26, and the squares move to spell the result, so `IM` becomes `IY`. It is a teaching demonstration, not secure encryption. The arithmetic is in [`src/lib/hillCipher.js`](src/lib/hillCipher.js), tested against a published example and all 676 letter pairs.
 
 ### Run it
 
@@ -45,7 +45,7 @@ Needs Node 20 or later.
 npm ci
 npm run dev      # local development
 npm run build    # client build, server build, then prerender into dist/
-npm test         # contact API tests, then checks on the built HTML (run build first)
+npm test         # cipher and contact API tests, then checks on the built HTML (run build first)
 npm run lint
 ```
 

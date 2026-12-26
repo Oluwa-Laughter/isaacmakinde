@@ -8,7 +8,7 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test scripts/contact.test.mjs && node scripts/verify.mjs",
+    "test": "node --test scripts/hill.test.mjs scripts/contact.test.mjs && node scripts/verify.mjs",
     "og": "node scripts/og.mjs"
   },
   "dependencies": {

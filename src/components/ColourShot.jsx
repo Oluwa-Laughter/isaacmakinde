@@ -1,13 +1,24 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Ext from "./Ext";
 
-/** A screenshot in the site's black and white. Click it to see its real colours. */
+/**
+ * A black and white screenshot that turns to colour on hover or focus.
+ * Touch screens have no hover, so there it turns as it reaches mid-screen.
+ */
 export default function ColourShot({ project }) {
+  const link = useRef(null);
   const [colour, setColour] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(hover: hover)").matches) return;
+    const io = new IntersectionObserver(([entry]) => setColour(entry.isIntersecting), { rootMargin: "-42% 0px -42% 0px" });
+    io.observe(link.current);
+    return () => io.disconnect();
+  }, []);
   return (
-    <button type="button" className={colour ? "gallery-shot mono is-colour" : "gallery-shot mono"}
-      aria-pressed={colour} aria-label={`${project.name} in full colour`} onClick={() => setColour(!colour)}>
-      <img src={project.image} alt="" width="640" height={project.height} loading="lazy" decoding="async" />
-      <span className="shot-hint" aria-hidden="true">{colour ? "Black and white" : "See it in colour"}</span>
-    </button>
+    <span ref={link} className="shot-frame">
+      <Ext href={project.live} className={colour ? "gallery-shot mono is-colour" : "gallery-shot mono"} aria-label={`${project.name}, live site`}>
+        <img src={project.image} alt={`${project.name} interface`} width="640" height={project.height} loading="lazy" decoding="async" />
+      </Ext>
+    </span>
   );
 }
