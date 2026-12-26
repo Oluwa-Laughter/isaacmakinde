@@ -87,11 +87,14 @@ const gh = (repo) => `https://github.com/Oluwa-Laughter/${repo}`;
 
 export const education = [
   {
-    company: "University of Lagos", role: "B.Sc. Mathematics", time: "2026", place: "Lagos, Nigeria",
+    company: "University of Lagos", role: "B.Sc. Mathematics, Second Class (Upper Division)", time: "Nov 2021 to Aug 2026", place: "Lagos, Nigeria",
     summary: "Final-year project: Analysis of Matrix Invertibility and its Application in Encryption and Decryption Systems using the Hill Cipher Method.",
     points: [
-      "Coursework in Python programming, data structures and algorithms, mathematical modelling, calculus and analysis.",
-      "Member of Google Developer Group on Campus, Microsoft Learn Student Ambassadors and the mathematical sciences students' association, NAMSSN.",
+      "Analysis and algebra: real, complex and functional analysis, Lebesgue integration, linear algebra and abstract algebra.",
+      "Applied mathematics: numerical analysis, differential equations, mathematical modelling and mechanics.",
+      "Computing: Python programming, data structures and algorithms.",
+      "Leadership: First Speaker of the Physical and Earth Sciences Students Association House of Representatives, and Class Governor from 100 to 400 level.",
+      "Communities: Web3Unilag, Blockchain Club Unilag, Google Developer Group on Campus, Microsoft Learn Student Ambassadors and NAMSSN.",
     ],
   },
   {
