@@ -94,7 +94,7 @@ export const education = [
       "Applied mathematics: numerical analysis, differential equations, mathematical modelling and mechanics.",
       "Computing: Python programming, data structures and algorithms.",
       "Leadership: First Speaker of the Physical and Earth Sciences Students Association House of Representatives, and Class Governor from 100 to 400 level.",
-      "Communities: Web3Unilag, Blockchain Club Unilag, Google Developer Group on Campus, Microsoft Learn Student Ambassadors and NAMSSN.",
+      "Communities: Web3Unilag, Blockchain Club Unilag, Google Developer Group on Campus, Microsoft Learn Student Ambassadors, and the National Association of Mathematical Science Students Nigeria (NAMSSN).",
     ],
   },
   {
@@ -109,7 +109,7 @@ export const education = [
     builds: [
       ["Name & Mint", "https://name-and-mint.vercel.app"],
       ["Diamond", gh("name-mint-price/tree/main/contracts")],
-      ["Confidential token (simulation)", gh("erc7984-confidential-fungible-token")],
+      ["Confidential token", gh("erc7984-confidential-fungible-token")],
       ["Lending market", gh("collaterized-lending")],
       ["Yield vault", gh("erc4626-yield-vault")],
       ["Multisig payroll", gh("eip712-multisig-payroll")],
