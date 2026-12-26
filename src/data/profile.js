@@ -91,8 +91,8 @@ export const education = [
       "Analysis and algebra: real, complex and functional analysis, Lebesgue integration, linear algebra and abstract algebra.",
       "Applied mathematics: numerical analysis, differential equations, mathematical modelling and mechanics.",
       "Computing: Python programming, data structures and algorithms.",
-      "Leadership: First Speaker of the Physical and Earth Sciences Students Association House of Representatives, and Class Governor from 100 to 400 level.",
-      "Communities: Web3Unilag, Blockchain Club Unilag, Google Developer Group on Campus, Microsoft Learn Student Ambassadors, and the National Association of Mathematical Science Students Nigeria (NAMSSN).",
+      "Leadership: First Speaker of the Physical and Earth Sciences Students Association House of Representatives (PESSAHR), and Class Governor from 100 to 400 level.",
+      "Communities: Web3Unilag (W3U), Blockchain Club Unilag (BCU), Google Developer Group on Campus (GDGoC), Microsoft Learn Student Ambassadors (MLSA), and the National Association of Mathematical Science Students Nigeria (NAMSSN).",
     ],
   },
   {
