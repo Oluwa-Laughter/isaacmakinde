@@ -4,8 +4,10 @@
  * Set RESEND_API_KEY and RESEND_FROM_EMAIL in Vercel to use Resend.
  * No API key or secret is exposed in the Vite/React bundle.
  */
+// Keep in step with the options in src/components/ContactForm.jsx.
 const inquiries = new Set([
-  "Frontend opportunity",
+  "Engineering role",
+  "Blockchain or smart contract work",
   "Project collaboration",
   "Freelance work",
   "Just saying hello",

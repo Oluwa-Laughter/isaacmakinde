@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', '.ssr'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -35,5 +35,15 @@ export default [
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    files: ['api/**/*.js', 'scripts/**/*.mjs'],
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
+    rules: js.configs.recommended.rules,
+  },
+  {
+    // Routes and the server entry export data alongside components, and never hot-reload on their own.
+    files: ['src/routes.jsx', 'src/entry-*.jsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
 ]

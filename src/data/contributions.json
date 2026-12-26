@@ -1,0 +1,464 @@
+[
+{
+"repo": "LynxXProtocol/Pactum",
+"number": 276,
+"title": "fix/issue-234-untrack-test-snapshots",
+"merged": "2026-08-30"
+},
+{
+"repo": "stolla-labs/stolla",
+"number": 285,
+"title": "Feat/issue 259 deploy community factory",
+"merged": "2026-08-30"
+},
+{
+"repo": "SO4-Markets/interface",
+"number": 689,
+"title": "fix(web): refine landing motion and accessible navigation",
+"merged": "2026-09-23"
+},
+{
+"repo": "Akanimoh12/Stellar-iPredict",
+"number": 716,
+"title": "fix(api): type database pool, validate CORS origins, add body limit and request timeouts (#471, #472, #473, #474)",
+"merged": "2026-09-24"
+},
+{
+"repo": "SO4-Markets/interface",
+"number": 754,
+"title": "fix(web): complete landing motion verification",
+"merged": "2026-09-24"
+},
+{
+"repo": "Sororail/sororail-frontend",
+"number": 194,
+"title": "fix(web): handle wallet and partial payroll failures",
+"merged": "2026-09-24"
+},
+{
+"repo": "StellarTickets/blockchain",
+"number": 263,
+"title": "Feat: Add lottery allocation, secret claims, and ticket transfer cutoffs",
+"merged": "2026-09-24"
+},
+{
+"repo": "nebgov/nebgov",
+"number": 1336,
+"title": "fix: resolve SDK retry, documentation, epoch, and migration issues",
+"merged": "2026-09-24"
+},
+{
+"repo": "soroban-testkit/testkit-backend",
+"number": 288,
+"title": "feat(core): add named actor generation, address iterator, checked batch API, and error tests",
+"merged": "2026-09-24"
+},
+{
+"repo": "Ac0rdP/AccordProtocol",
+"number": 704,
+"title": "fix(rbac): align role helpers with access contract",
+"merged": "2026-09-25"
+},
+{
+"repo": "Afristore/marketplace",
+"number": 950,
+"title": "test(marketplace): cover marketplace query functions",
+"merged": "2026-09-26"
+},
+{
+"repo": "Rickyy1017/Stellar-Defi-Vault",
+"number": 637,
+"title": "feat: address vault hardening, contract sizes , wasm binary size optimization...",
+"merged": "2026-09-26"
+},
+{
+"repo": "Lumeeena/lumina-frontend",
+"number": 152,
+"title": "Fix: Improve live feed accessibility and wallet flow tests",
+"merged": "2026-09-27"
+},
+{
+"repo": "HyperSafeD/Sanctifier",
+"number": 1744,
+"title": "fix: harden oracle timelock allowance and governance contracts",
+"merged": "2026-09-28"
+},
+{
+"repo": "conduit-protocol/streamFi-sdk",
+"number": 881,
+"title": "feat: add explorer URLs and token allowance hook",
+"merged": "2026-09-29"
+},
+{
+"repo": "Orbit-xyz/Orbit",
+"number": 19,
+"title": "Fix/payroll csv and backend docs",
+"merged": "2026-09-30"
+},
+{
+"repo": "ZK-VOTE/ZK-VOTE",
+"number": 623,
+"title": "fix: harden priority, ramp, swap, and uploads (#602-#605)",
+"merged": "2026-09-30"
+},
+{
+"repo": "ourdao/ourdao-contracts",
+"number": 213,
+"title": "feat: resolve issues Configurable Quorum, 8-Hour Timelock Delay Emit and Support Custom Metadata",
+"merged": "2026-09-30"
+},
+{
+"repo": "trustflow-protocol/trustflow-sdk",
+"number": 395,
+"title": "feat(sdk): commit-reveal voting helpers, mock RPC provider, lifecycle tutorial, and error matrix (#373, #381, #382, #383)",
+"merged": "2026-09-30"
+},
+{
+"repo": "CalloraOrg/Callora-Frontend",
+"number": 1293,
+"title": "Fix/1057 webhook active account",
+"merged": "2026-10-01"
+},
+{
+"repo": "Ay-obami/soro-mutants",
+"number": 54,
+"title": "feat(cli): add clean --dry-run and --output report files",
+"merged": "2026-10-08"
+},
+{
+"repo": "feranmiba/ajo",
+"number": 16,
+"title": "Test/contribution guards payout balances",
+"merged": "2026-10-08"
+},
+{
+"repo": "accordbridge-labs/accordbridge-frontend",
+"number": 12,
+"title": "Fix/cold start intent recovery checklist",
+"merged": "2026-10-09"
+},
+{
+"repo": "Orbit-xyz/Orbit",
+"number": 154,
+"title": "feat(contract): add soulbound badges, cross-asset swaps, dispute escrow and bitmap registry",
+"merged": "2026-10-17"
+},
+{
+"repo": "soroban-testkit/testkit-backend",
+"number": 531,
+"title": "Fix: limits probe lifecycle audit CLI regression issues in Soroban Testkit",
+"merged": "2026-10-17"
+},
+{
+"repo": "Akanimoh12/Stellar-iPredict",
+"number": 1023,
+"title": "feat(indexer): verify on-chain totals, unify maintenance CLI and improve event validation",
+"merged": "2026-10-18"
+},
+{
+"repo": "SO4-Markets/interface",
+"number": 993,
+"title": "feat(motion): inline trade success, FLIP rows, tooltip warm-up and theme reveal",
+"merged": "2026-10-18"
+},
+{
+"repo": "Sororail/sororail-contracts",
+"number": 351,
+"title": "fix(escrow): enforce neutral arbiters and cover batch funder self-payments",
+"merged": "2026-10-18"
+},
+{
+"repo": "Sororail/sororail-frontend",
+"number": 358,
+"title": "test(sdk): cover StreamClient.remaining and RecurringClient.cancel",
+"merged": "2026-10-19"
+},
+{
+"repo": "ZK-VOTE/ZK-VOTE",
+"number": 845,
+"title": "spike: document ZK protocol boundaries and guard exclusion registry indices",
+"merged": "2026-10-21"
+},
+{
+"repo": "trustflow-protocol/trustflow-sdk",
+"number": 591,
+"title": "fix(sdk): resolve connection pool cleanup, JWT refresh overflow, IPFS URLs, and dispute args",
+"merged": "2026-10-22"
+},
+{
+"repo": "SoraForge/ForgeCheck",
+"number": 38,
+"title": "feat: add standalone secret redaction, ignore matcher and report diff",
+"merged": "2026-10-24"
+},
+{
+"repo": "Feyo-Protocol/feyo",
+"number": 18,
+"title": "test, seo: add regression coverage and accurate public metadata",
+"merged": "2026-10-30"
+},
+{
+"repo": "Strea-mora/Streamora",
+"number": 6,
+"title": "fix: align contributor docs and improve keyboard/mobile accessibility",
+"merged": "2026-10-30"
+},
+{
+"repo": "besu-eth/besu",
+"number": 11873,
+"title": "perf(evm): transfer v2 MLOAD/MSTORE words directly between stack and memory",
+"merged": "2026-11-10"
+},
+{
+"repo": "besu-eth/besu-docs",
+"number": 2247,
+"title": "docs: correct debug_resyncWorldState boolean response",
+"merged": "2026-11-17"
+},
+{
+"repo": "Ay-obami/soro-mutants",
+"number": 202,
+"title": "feat: add TOKEN-002, AUTH-004 and AUTH-005 operators with isolated parallel execution",
+"merged": "2026-11-19"
+},
+{
+"repo": "Orbit-xyz/Orbit",
+"number": 246,
+"title": "feat(backend): signed webhook retries with DLQ, Prometheus metrics, tiered API rate limits, testnet dev funding",
+"merged": "2026-11-19"
+},
+{
+"repo": "besu-eth/besu-docs",
+"number": 2246,
+"title": "docs: document eth_getHeaderByHash and eth_getHeaderByNumber",
+"merged": "2026-11-19"
+},
+{
+"repo": "erigontech/erigon",
+"number": 26118,
+"title": "feat(seg): consolidate accessor rebuild and salt renewal",
+"merged": "2026-11-21"
+},
+{
+"repo": "Sororail/sororail-contracts",
+"number": 521,
+"title": "feat: add scheduled fuzz smoke job, escrow timestamps and stream withdraw_to",
+"merged": "2026-11-23"
+},
+{
+"repo": "Sororail/sororail-frontend",
+"number": 519,
+"title": "fix(sdk): preserve cause when wrapping RPC and simulation failures",
+"merged": "2026-11-23"
+},
+{
+"repo": "Hel-Phone/HelPhone",
+"number": 1033,
+"title": "refactor: one canonical module per .js/.ts twin pair (#901)",
+"merged": "2026-11-24"
+},
+{
+"repo": "PHASE-STELLAR/Phase",
+"number": 782,
+"title": "feat(history): wire the Horizon wallet-history timeline under phase-226 (#650)",
+"merged": "2026-11-24"
+},
+{
+"repo": "Soroban-escrow/escrow-app",
+"number": 242,
+"title": "feat: shared command help, wallet-link reminder, copy buttons and safe cookie parsing",
+"merged": "2026-11-24"
+},
+{
+"repo": "SorobanPool/sorobanpool-frontend",
+"number": 205,
+"title": "feat(i18n): plurals, i18n:check script, server-saved language and Accept-Language detection",
+"merged": "2026-11-24"
+},
+{
+"repo": "StellarTickets/backend",
+"number": 720,
+"title": "fix(tickets): atomic promo redemption + purchase guards at build and confirm",
+"merged": "2026-11-24"
+},
+{
+"repo": "ZK-VOTE/ZK-VOTE",
+"number": 1015,
+"title": "ZV-037/038/039 + nightly SLO fix: notifications, bridge relayer, multisig treasury",
+"merged": "2026-11-24"
+},
+{
+"repo": "soroban-testkit/testkit-blockchain",
+"number": 409,
+"title": "fix(cli): restore scheduled CI, report each audit finding once, add audit rule selection",
+"merged": "2026-11-24"
+},
+{
+"repo": "RaceeyXo/use-stellar",
+"number": 516,
+"title": "feat(vue): liquidity pool and Soroban write in core, Nuxt auto-imports, React/Vue parity table",
+"merged": "2026-11-26"
+},
+{
+"repo": "Feyo-Protocol/feyo",
+"number": 40,
+"title": "feat(drafts): show and clear multiple session-only payment drafts",
+"merged": "2026-11-30"
+},
+{
+"repo": "Equator-Finance/equator-contracts",
+"number": 21,
+"title": "fix(escrow): storage TTL, created/cancelled events and overflow-safe settlement",
+"merged": "2026-12-02"
+},
+{
+"repo": "besu-eth/besu-docs",
+"number": 2251,
+"title": "docs: document tx-pool-retention-seconds",
+"merged": "2026-12-06"
+},
+{
+"repo": "erigontech/erigon",
+"number": 26119,
+"title": "feat(syscheck,docs): warn when host swap is in use",
+"merged": "2026-12-08"
+},
+{
+"repo": "Zyronix-protocol/Zyronix",
+"number": 32,
+"title": "feat(indexer): index Core V2 and gate events with subject filters",
+"merged": "2026-12-13"
+},
+{
+"repo": "Zyronix-protocol/Zyronix",
+"number": 33,
+"title": "build(bls): add release manifest, lockfile SBOM and WASM size budgets",
+"merged": "2026-12-13"
+},
+{
+"repo": "Zyronix-protocol/Zyronix",
+"number": 34,
+"title": "docs: add version-aware Core V2 integration guide",
+"merged": "2026-12-13"
+},
+{
+"repo": "Zyronix-protocol/Zyronix",
+"number": 43,
+"title": "Nexus: index Agent Passport V1 history",
+"merged": "2026-12-14"
+},
+{
+"repo": "Zyronix-protocol/Zyronix",
+"number": 49,
+"title": "Harden Python RPC decoding and add real browser regression CI",
+"merged": "2026-12-15"
+},
+{
+"repo": "Feyo-Protocol/feyo",
+"number": 88,
+"title": "feat: issued-asset requests, incoming payments, SEP-1 domain check and verifier package",
+"merged": "2026-12-18"
+},
+{
+"repo": "Sororail/sororail-contracts",
+"number": 677,
+"title": "fix(batch_payout): reject zero shares in execute_weighted, add property and budget tests, document entry points",
+"merged": "2026-12-19"
+},
+{
+"repo": "Orbit-xyz/Orbit",
+"number": 538,
+"title": "fix(backend): webhook SSRF, organization roles, on-chain refunds and real dunning retries",
+"merged": "2026-12-20"
+},
+{
+"repo": "PHASE-STELLAR/Phase",
+"number": 834,
+"title": "feat(spikes 517-520): trust bundle, exactly-once forge, edge observability, signing orchestrator",
+"merged": "2026-12-21"
+},
+{
+"repo": "Soroban-escrow/escrow-app",
+"number": 416,
+"title": "feat(alerts): alert on failed and backed-up webhook queue jobs",
+"merged": "2026-12-21"
+},
+{
+"repo": "Soroban-escrow/escrow-backend",
+"number": 450,
+"title": "feat: data retention pruning and account deletion",
+"merged": "2026-12-21"
+},
+{
+"repo": "Soroban-escrow/escrow-contracts",
+"number": 387,
+"title": "feat: multi-relayer set (up to 5 relayers)",
+"merged": "2026-12-21"
+},
+{
+"repo": "SorobanPool/sorobanpool-backend",
+"number": 368,
+"title": "feat(indexer): project smart wallet signer changes and alert on drift",
+"merged": "2026-12-21"
+},
+{
+"repo": "SorobanPool/sorobanpool-frontend",
+"number": 373,
+"title": "fix(share): clipboard permission fallbacks with visible success or failure",
+"merged": "2026-12-21"
+},
+{
+"repo": "soroban-testkit/testkit-blockchain",
+"number": 697,
+"title": "fix(vault): typed overflow on checked deposit and safe temp touch on expiry",
+"merged": "2026-12-21"
+},
+{
+"repo": "RaceeyXo/use-stellar",
+"number": 685,
+"title": "React Native test-utils subpath, MEMO_REQUIRED mapping, React 19 / Next 16, ESLint 10 flat config",
+"merged": "2026-12-22"
+},
+{
+"repo": "SorobanPool/sorobanpool-backend",
+"number": 371,
+"title": "fix(users): normalise and validate display names",
+"merged": "2026-12-22"
+},
+{
+"repo": "StellarTickets/backend",
+"number": 839,
+"title": "docs: env sync, Bruno issue-batch + invitations, publish sequence diagram, Soroban troubleshooting",
+"merged": "2026-12-22"
+},
+{
+"repo": "Ay-obami/soro-mutants",
+"number": 421,
+"title": "feat: let-chain scoping, repeatable selectors, skipped-candidate explanation and diff preview",
+"merged": "2026-12-23"
+},
+{
+"repo": "Hel-Phone/HelPhone",
+"number": 1148,
+"title": "fix(offline-map): disaster-aware freshness for map tiles and road network (ISP-019)",
+"merged": "2026-12-23"
+},
+{
+"repo": "Zyronix-protocol/Zyronix",
+"number": 61,
+"title": "feat(provenance): Core V2 manifest and reviewer attestations",
+"merged": "2026-12-24"
+},
+{
+"repo": "Zyronix-protocol/Zyronix",
+"number": 63,
+"title": "test(core-v2): administrator authorization and profile disablement",
+"merged": "2026-12-24"
+},
+{
+"repo": "Zyronix-protocol/Zyronix",
+"number": 88,
+"title": "feat(core-v2): multi-signature administrator recovery drill",
+"merged": "2026-12-25"
+}
+]

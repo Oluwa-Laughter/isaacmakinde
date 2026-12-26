@@ -1,66 +1,79 @@
-# Isaac Makinde | Frontend Engineer portfolio
+# Isaac Makinde
 
-A minimal, responsive black-and-white portfolio built with React, Vite, Tailwind CSS and Framer Motion.
+Software engineer in Lagos, Nigeria. I started in frontend and followed the problems down: smart contracts, privacy tools, and AI agents that have to ask first.
 
-## Features
+[![From interface to protocol. Isaac Makinde, software engineer](public/og/home.png)](https://isaacmakinde.xyz)
 
-- Light and dark themes with remembered preferences
-- Responsive navigation and accessible reduced-motion transitions
-- Animated abstract monogram instead of a profile photograph
-- Four selected projects: Kanban, Klimate, iM-Store, and Rock Paper Scissors; other repositories remain accessible from the GitHub link
-- Technology skills with icons, followed by professional experience at Lumina, Komtal and freelance
-- Telegram, LinkedIn, GitHub and X social links
-- Contact form with validation, personalized confirmation and an expected reply within 24 hours; Resend backend with FormSubmit fallback
-- Four real application screenshots under `public/projects/`, optimized as WebP for the responsive gallery
-- Larger-text, mobile-friendly CV-aligned résumé at `/resume.html`, with compact print styles
+**[Portfolio](https://isaacmakinde.xyz)** · [Résumé](https://isaacmakinde.xyz/resume) · [LinkedIn](https://linkedin.com/in/isaacmakinde) · [X](https://x.com/isaacmakinde_) · [Telegram](https://t.me/isaacmakinde) · [Email](mailto:ismakinde@gmail.com)
 
-## Contact form and Resend setup
+## Selected work
 
-The contact form sends to `POST /api/contact` (a [Vercel Function](https://vercel.com/docs/functions)), which uses the [Resend email API](https://resend.com/docs/send-with-vercel-functions) via **Node's built-in `fetch`**. There is no Node mail SDK dependency or client-side secret.
+| Project | What it does | Status |
+| --- | --- | --- |
+| [StealthBridge](https://isaacmakinde.xyz/work/stealthbridge) | Private cross-border stablecoin payments on Stellar | Live on Testnet |
+| [PrigenFi](https://isaacmakinde.xyz/work/prigenfi) | Confidential DeFi that an AI agent proposes and you approve | Sepolia preview |
+| [Zerynex](https://isaacmakinde.xyz/work/zerynex) | A privacy linter for Zcash transactions, in Rust, TypeScript, Python and Go | Released, v0.2.0 |
+| [Zerant](https://isaacmakinde.xyz/work/zerant) | Credentials that share one fact at a time | Zcash testnet |
+| [Kudex](https://isaacmakinde.xyz/work/kudex) | Signed quotes and settlement, with bounded agents | In development |
 
-**Status:** The server-side implementation is in the repository but will not send through Resend until these **server-side environment variables** are configured in the Vercel project:
+Each page says what works, what does not yet, and which network it runs on. On the frontend side: [Kanban](https://github.com/Oluwa-Laughter/kanban-task-management), [Klimate](https://github.com/Oluwa-Laughter/klimate), [iM-Store](https://github.com/Oluwa-Laughter/iM-store) and [Rock Paper Scissors](https://github.com/Oluwa-Laughter/rock-paper-scissors).
 
-| Variable | Value |
-| --- | --- |
-| `RESEND_API_KEY` | A private Resend API key (`re_...`) |
-| `RESEND_FROM_EMAIL` | An approved sender such as `Isaac Portfolio <contact@your-verified-domain.com>` |
-| `CONTACT_TO_EMAIL` | Optional; defaults to `ismakinde@gmail.com` |
+I also have [77 merged pull requests](https://isaacmakinde.xyz/open-source) across 41 repositories, including the Ethereum clients Besu and Erigon.
 
-The Resend-Vercel Marketplace integration can create the API key and inject `RESEND_API_KEY` automatically. For full production sending from a custom domain, verify the sending domain in Resend, including its requested DNS records. Use the Resend test sender only under the provider's testing restrictions. **Never add API keys to `VITE_*` variables or commit them to GitHub.**
+## What I work with
 
-1. Create a Resend account and API key. Verify the domain you plan to send from.
-2. In Vercel, open **Project > Settings > Environment Variables**, configure `RESEND_API_KEY` and `RESEND_FROM_EMAIL` for production; optionally configure `CONTACT_TO_EMAIL`.
-3. Redeploy production so the Vercel Function receives the variables.
-4. Check `GET https://isaacmakinde.vercel.app/api/contact`: `configured` should become `true`. This is a configuration check, not an email delivery test.
-5. Submit a real test message from the portfolio. Verify the form success state, Resend delivery log, and that a message actually reaches `ismakinde@gmail.com`, with Reply-To set to the visitor's email.
+- **Frontend:** TypeScript, React, Next.js, Tailwind CSS, Framer Motion, TanStack Query
+- **Smart contracts:** Solidity, Foundry, Rust with Soroban, Clarity, Viem, Wagmi
+- **Backend and tooling:** Node.js, Axum, PostgreSQL, Supabase, MCP servers, GitHub Actions
+- **Still learning:** zero-knowledge circuits, homomorphic encryption, account abstraction, Ethereum client internals
 
-Until the Resend environment variables are configured, `POST /api/contact` intentionally responds with `503` and code `EMAIL_NOT_CONFIGURED`; **only in that explicit case** the frontend falls back to the existing [FormSubmit](https://formsubmit.co/) AJAX submission. FormSubmit requires one-time recipient email activation:
+**Experience:** Frontend Engineer at Lumina and Komtal Business Consult, and freelance since 2023. **Education:** B.Sc. Mathematics, University of Lagos.
 
-1. Send a test message on the site.
-2. Check `ismakinde@gmail.com` for FormSubmit's verification email and activate.
-3. Submit another test and verify receipt in the inbox.
+---
 
-A form submission response alone doesn't prove delivery. The fallback is preserved so the existing contact method isn't disabled during the migration.
+## About this repository
 
-**Abuse safeguards:** The API validates fields and message sizes, rejects cross-origin browser submissions, and uses a honeypot. Add Turnstile or a durable rate limiter if bot traffic becomes an issue. The API key is never sent to clients, and provider errors are not exposed publicly.
+The portfolio is React and Vite, with every page prerendered to static HTML. There is no framework server. The one dynamic piece is a Vercel Function for the contact form.
 
-## Resume
+The monogram on the home page is a working Hill cipher, the subject of my final-year project. Each square's position is multiplied by the matrix `[1 1; 1 2]` modulo 48. The determinant is 1, so an inverse exists and every square finds its way back. The code is in [`src/components/CipherMark.jsx`](src/components/CipherMark.jsx).
 
-`public/resume.html` contains the latest CV content in a print-friendly format, including the October 2026 Summary, Education, Technical Skills, Experience, and Projects. It is **not the original PDF file**. To make the website serve the exact original, copy `Isaac_Makinde_Frontend_Engineer_Resume.pdf` into `public/` and update the résumé link in `src/App.jsx` to `/Isaac_Makinde_Frontend_Engineer_Resume.pdf`.
+### Run it
 
-## Run locally
+Needs Node 20 or later.
 
 ```bash
 npm ci
+npm run dev      # local development
+npm run build    # client build, server build, then prerender into dist/
+npm test         # contact API tests, then checks on the built HTML (run build first)
 npm run lint
-npm run build
-npm run dev
 ```
 
-## Deployment
+### Where things are
 
-The repository auto-deploys to Vercel on changes to `main`. Build command: `npm run build`. Output directory: `dist`.
+| Path | What it holds |
+| --- | --- |
+| `src/data/projects.js` | Case studies. Add an entry and it gets a page, a sitemap line and metadata |
+| `src/data/profile.js` | Experience, education and skills |
+| `src/data/contributions.json` | Merged pull requests |
+| `src/routes.jsx` | Every page, with its title, description and structured data |
+| `src/site.config.js` | The site's public address |
+| `scripts/prerender.mjs` | Writes the HTML, sitemap, `robots.txt` and `llms.txt` |
+| `scripts/og.mjs` | Draws the social cards. Run it after adding a case study |
+| `public/resume.html` | The résumé, with a print layout |
 
-## Contact
+### Contact form
 
-[Email](mailto:ismakinde@gmail.com) · [Telegram](https://t.me/isaacmakinde) · [LinkedIn](https://linkedin.com/in/isaacmakinde) · [GitHub](https://github.com/Oluwa-Laughter)
+The form posts to `/api/contact`, a Vercel Function that validates the message and sends it through the [Resend](https://resend.com) HTTP API. The visitor's address becomes the Reply-To, so replying goes straight to them.
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Server-side key. Never expose it through a `VITE_` variable |
+| `RESEND_FROM_EMAIL` | A sender address approved in Resend |
+| `CONTACT_TO_EMAIL` | Optional. Where messages go. Defaults to `ismakinde@gmail.com` |
+
+If the first two are missing, the function answers `503 EMAIL_NOT_CONFIGURED` and the form falls back to FormSubmit. Local development always uses FormSubmit, so a test message sent from `npm run dev` is a real one. The function also checks the origin, limits message size and uses a honeypot field.
+
+### Deploying
+
+Vercel builds every branch and deploys `main` to production. See [`docs/domain-launch-checklist.md`](docs/domain-launch-checklist.md) for the domain and search engine steps.
