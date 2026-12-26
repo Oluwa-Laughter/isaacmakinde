@@ -15,7 +15,7 @@ function Hero() {
     <section className="hero shell">
       <div className="hero-content">
         <h1>
-          <span className="hero-name"><b>Isaac Makinde</b> · <b>Software Engineer</b> · <b>Lagos, Nigeria</b></span>
+          <span className="hero-name"><b>Isaac Makinde ·</b> <b>Software Engineer ·</b> <b>Available worldwide</b></span>
           <span className="line"><span>From interface</span></span>
           <span className="line"><em>to protocol.</em></span>
         </h1>
@@ -112,7 +112,7 @@ function About() {
         <div className="about-photo" data-reveal><Portrait /></div>
         <div className="about-story" data-reveal>
           <h2>About <em>me.</em></h2>
-          <p className="about-lead">I&apos;m Isaac, a software engineer in Lagos. Most people call me Laughter, because that is what Isaac means.</p>
+          <p className="about-lead">I&apos;m Isaac, though most people call me Laughter. I&apos;m a software engineer who builds the whole product, from the screen you touch to the contract underneath.</p>
           <p>
             I started with <a href="#interfaces">frontend</a>, and I still care about how a product feels to use. But I like to know how things work underneath, so I kept going: into backends, then smart contracts, then the protocols they run on.
           </p>

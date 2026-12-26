@@ -2,8 +2,6 @@ export const person = {
   name: "Isaac Makinde",
   role: "Software Engineer",
   email: "ismakinde@gmail.com",
-  city: "Lagos",
-  country: "Nigeria",
 };
 
 export const socials = [
@@ -49,7 +47,7 @@ export const capabilities = [
 
 export const experience = [
   {
-    company: "Lumina", role: "Frontend Engineer", time: "May 2026 to Oct 2026", place: "Lagos, Nigeria",
+    company: "Lumina", role: "Frontend Engineer", time: "May 2026 to Oct 2026",
     summary: "A clean-energy platform that helps Nigerian households and small businesses work out their energy needs, choose a solar and inverter system, and pay for it over time.",
     points: [
       "Built the multi-step customer journey: onboarding, appliance load assessment, energy analysis, system sizing and financing.",
@@ -60,7 +58,7 @@ export const experience = [
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zod"],
   },
   {
-    company: "Komtal Business Consult", role: "Frontend Engineer", time: "Aug 2025 to Nov 2026", place: "Lagos, Nigeria",
+    company: "Komtal Business Consult", role: "Frontend Engineer", time: "Aug 2025 to Nov 2026",
     link: "https://komtal.com.ng",
     summary: "The website and platform for an African business-development firm, covering talent acquisition, consulting and company reviews.",
     points: [
@@ -87,7 +85,7 @@ const gh = (repo) => `https://github.com/Oluwa-Laughter/${repo}`;
 
 export const education = [
   {
-    company: "University of Lagos", role: "B.Sc. Mathematics, Second Class (Upper Division)", time: "Nov 2021 to Aug 2026", place: "Lagos, Nigeria",
+    company: "University of Lagos", role: "B.Sc. Mathematics, Second Class (Upper Division)", time: "Nov 2021 to Aug 2026",
     summary: "Final-year project: Analysis of Matrix Invertibility and its Application in Encryption and Decryption Systems using the Hill Cipher Method.",
     points: [
       "Analysis and algebra: real, complex and functional analysis, Lebesgue integration, linear algebra and abstract algebra.",
