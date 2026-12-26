@@ -13,6 +13,40 @@ export const socials = [
   { name: "Telegram", url: "https://t.me/isaacmakinde" },
 ];
 
+/** What I can take on, each with somewhere to see it. */
+export const capabilities = [
+  {
+    title: "Build the interface",
+    text: "Take a Figma file or a rough idea to a fast, accessible app in React and Next.js, with the states, forms and animation worked out.",
+    proof: ["See the frontend work", "/#interfaces"],
+  },
+  {
+    title: "Write and test contracts",
+    text: "Vaults, escrow, governance and signed quotes in Solidity, Soroban or Clarity, with unit, fuzz and invariant tests.",
+    proof: ["See Kudex", "/work/kudex"],
+  },
+  {
+    title: "Connect the two",
+    text: "Wallet sign-in, signatures, transaction states and network changes, handled so people always know what they are signing.",
+    proof: ["See HashGuard", "/work/hashguard"],
+  },
+  {
+    title: "Design for privacy",
+    text: "Work out what a system reveals and to whom, then build tools and flows that reveal less. Mostly on Zcash and Stellar.",
+    proof: ["See Zerynex", "/work/zerynex"],
+  },
+  {
+    title: "Give AI agents limits",
+    text: "Connect agents over MCP so they can research and propose, while a person or a contract keeps the power to spend.",
+    proof: ["See PrigenFi", "/work/prigenfi"],
+  },
+  {
+    title: "Ship the backend too",
+    text: "APIs in Node.js or Rust, PostgreSQL, sessions, webhooks and CI, so a product can go live without waiting on another team.",
+    proof: ["See StealthBridge", "/work/stealthbridge"],
+  },
+];
+
 export const experience = [
   {
     company: "Lumina", role: "Frontend Engineer", time: "May 2026 to Oct 2026", place: "Lagos, Nigeria",
@@ -62,30 +96,23 @@ export const education = [
   },
   {
     company: "Web3Bridge", role: "Web2 Beginner, Web2 Advanced and Web3", time: "Training",
-    summary: "Where I learned Solidity and smart contract development, starting from web fundamentals and finishing with contracts and dApps of my own.",
+    summary: "Where I learned Solidity and smart contract development, from web fundamentals to contracts and dApps of my own.",
     points: [
-      "Solidity from the ground up: storage, access control, custom errors, events, factory contracts, and reading and writing storage in assembly.",
-      "Token and contract standards: ERC-20, ERC-721, ERC-4626 vaults, ERC-7984 confidential tokens, EIP-712 signatures and the EIP-2535 Diamond.",
-      "Testing in Foundry with unit and fuzz tests, and against a fork of Ethereum mainnet.",
-      "Connecting contracts to interfaces: EIP-1193 and EIP-6963 wallets, Ethers.js, Wagmi, Reown AppKit and Privy.",
-      "The theory underneath: Ethereum architecture, elliptic curves and signatures.",
-      "Open source: I started contributing in the same period, with 34 pull requests merged between August and October 2026.",
+      "Contracts: ERC-20, ERC-721, ERC-4626 vaults, ERC-7984, EIP-712 signatures and the EIP-2535 Diamond standard.",
+      "Testing: Foundry unit and fuzz tests, and a fork of Ethereum mainnet.",
+      "dApps: wallet connection and contract calls with Ethers.js, Wagmi, Reown AppKit and Privy.",
+      "Largest build: Name & Mint, an ENS and NFT app running on an upgradeable Diamond I deployed to Sepolia.",
     ],
     builds: [
-      { name: "Name & Mint", note: "ENS lookup, an NFT studio and live Chainlink prices in one Next.js app. It runs on an upgradeable Diamond I deployed to Sepolia, and can mint two NFTs in one smart-account operation.", url: "https://name-and-mint.vercel.app", lead: true },
-      { name: "The Diamond behind it", note: "My EIP-2535 implementation: cut, loupe, ownership, NFT, price feed and file registry facets, with Foundry tests.", url: gh("name-mint-price/tree/main/contracts"), lead: true },
-      { name: "Confidential token", note: "The ERC-7984 interface with balance handles and operators. A simulation, not real encryption.", url: gh("erc7984-confidential-fungible-token") },
-      { name: "Collateralised lending", note: "Deposit, borrow, repay and liquidate against an oracle price.", url: gh("collaterized-lending") },
-      { name: "Yield vault", note: "An ERC-4626 style vault whose shares grow as yield arrives.", url: gh("erc4626-yield-vault") },
-      { name: "Token launchpad", note: "A timed token sale, with claims after it ends. 40 tests.", url: gh("erc20-token-launchpad") },
-      { name: "Vesting vault", note: "Linear release with a cliff, and optional revocation.", url: gh("erc20-token-vesting-vault") },
-      { name: "Multisig payroll", note: "Owners sign off-chain with EIP-712, and anyone can submit.", url: gh("eip712-multisig-payroll") },
-      { name: "DAO treasury", note: "Token voting, a quorum and a timelock before funds move.", url: gh("dao-treasury-governance") },
-      { name: "Milestone crowdfunding", note: "Money is released stage by stage, or refunded.", url: gh("milestone-crowdfunding") },
-      { name: "NFT marketplace", note: "Fixed-price sales with royalties, without taking custody.", url: gh("erc721-nft-marketplace") },
-      { name: "Merkle NFT minter", note: "An allowlist sale proven with a Merkle root.", url: gh("merkle-nft-minter") },
-      { name: "On-chain NFT", note: "Artwork and metadata stored in contract bytecode.", url: gh("laughter-onchain-nft") },
-      { name: "dApp frontends", note: "Staking, prediction market, crowdfunding and student portal interfaces.", url: gh("dapp-frontend-integration") },
+      ["Name & Mint", "https://name-and-mint.vercel.app"],
+      ["Diamond", gh("name-mint-price/tree/main/contracts")],
+      ["Confidential token (simulation)", gh("erc7984-confidential-fungible-token")],
+      ["Lending market", gh("collaterized-lending")],
+      ["Yield vault", gh("erc4626-yield-vault")],
+      ["Multisig payroll", gh("eip712-multisig-payroll")],
+      ["DAO treasury", gh("dao-treasury-governance")],
+      ["Token launchpad", gh("erc20-token-launchpad")],
+      ["dApp frontends", gh("dapp-frontend-integration")],
     ],
   },
   {

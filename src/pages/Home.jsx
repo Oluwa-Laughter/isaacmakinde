@@ -7,7 +7,7 @@ import ColourShot from "../components/ColourShot";
 import Portrait from "../components/Portrait";
 import PullLattice from "../components/PullLattice";
 import { highlights, prUrl, pulls, repoCount } from "../data/openSource";
-import { education, experience, person, skills, socials } from "../data/profile";
+import { capabilities, education, experience, person, skills, socials } from "../data/profile";
 import { frontend, projects } from "../data/projects";
 
 function Hero() {
@@ -112,7 +112,7 @@ function About() {
         <div className="about-photo" data-reveal><Portrait /></div>
         <div className="about-story" data-reveal>
           <h2>About <em>me.</em></h2>
-          <p className="about-lead">I&apos;m Isaac, a software engineer in Lagos. Some people in Web3 know me as Laughter.</p>
+          <p className="about-lead">I&apos;m Isaac, a software engineer in Lagos. Most people call me Laughter, because that is what Isaac means.</p>
           <p>
             I started with <a href="#interfaces">frontend</a>, and I still care about how a product feels to use. But I like to know how things work underneath, so I kept going: into backends, then smart contracts, then the protocols they run on.
           </p>
@@ -126,6 +126,18 @@ function About() {
             I studied Mathematics, which is where my interest in cryptography began. I&apos;m still figuring out zero-knowledge proofs and fully homomorphic encryption, and I learn best by building with them.
           </p>
         </div>
+      </div>
+      <div className="shell">
+        <h3 className="small-heading can-heading" data-reveal>What I can do</h3>
+        <ul className="can">
+          {capabilities.map(({ title, text, proof: [label, href] }) => (
+            <li key={title} data-reveal>
+              <h4>{title}</h4>
+              <p>{text}</p>
+              <a href={href}>{label}<Icon.Right aria-hidden="true" /></a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -161,16 +173,10 @@ function Entries({ items }) {
             <p>{item.summary}</p>
             {item.points.length > 0 && <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>}
             {item.builds && (
-              <>
-                <h4>What I built in training</h4>
-                <ul className="builds">
-                  {item.builds.map((build) => (
-                    <li key={build.name} className={build.lead ? "is-lead" : undefined}>
-                      <Ext href={build.url}><b>{build.name}<Icon.Out aria-hidden="true" /></b><span>{build.note}</span></Ext>
-                    </li>
-                  ))}
-                </ul>
-              </>
+              <div className="built">
+                <h4>Built in training</h4>
+                <ul>{item.builds.map(([name, url]) => <li key={name}><Ext href={url}>{name}</Ext></li>)}</ul>
+              </div>
             )}
             {item.tags && <p className="stack">{item.tags.join(", ")}</p>}
           </div>
