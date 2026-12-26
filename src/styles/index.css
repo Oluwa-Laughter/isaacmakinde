@@ -217,7 +217,7 @@ main:focus { outline: none; }
 .about-lead { padding-top: .35em; font: 500 clamp(24px, 2.7vw, 38px)/1.35 var(--display); letter-spacing: -.03em; }
 .about-cipher { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 32px 8%; margin-top: clamp(64px, 8vw, 112px); }
 .about-cipher > p { max-width: 50ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.65; }
-.equation { display: flex; align-items: center; gap: .32em; font: 500 clamp(30px, 3.3vw, 50px)/1.28 var(--display); }
+.equation { display: flex; flex-wrap: wrap; align-items: center; gap: .32em; font: 500 clamp(30px, 3.3vw, 50px)/1.28 var(--display); }
 .equation .matrix ~ .matrix { font-weight: 800; }
 .equation small { margin-left: .5em; font: 400 17px/1 var(--body); color: var(--muted); }
 .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 8%; margin-top: clamp(72px, 9vw, 128px); }
