@@ -4,9 +4,10 @@ import Ext from "../components/Ext";
 import { Icon, socialIcon } from "../components/Icons";
 import ProjectIndex from "../components/ProjectIndex";
 import ColourShot from "../components/ColourShot";
+import Portrait from "../components/Portrait";
 import PullLattice from "../components/PullLattice";
 import { highlights, prUrl, pulls, repoCount } from "../data/openSource";
-import { capabilities, education, experience, learning, person, skills, socials } from "../data/profile";
+import { education, experience, person, skills, socials } from "../data/profile";
 import { frontend, projects } from "../data/projects";
 
 function Hero() {
@@ -107,55 +108,23 @@ function OpenSource() {
 function About() {
   return (
     <section id="about" className="tint">
-      <div className="shell">
-        <div className="about">
-          <h2 data-reveal>About<br /><em>me.</em></h2>
-          <p className="about-lead" data-reveal>I&apos;m Isaac, a software engineer in Lagos. I started in frontend, and now I build the smart contracts, backends and agent tools behind the interface.</p>
-        </div>
-        <div className="about-row" data-reveal>
-          <h3>Background</h3>
-          <div>
-            <p className="about-school">University of Lagos</p>
-            <p>B.Sc. Mathematics, 2026</p>
-            <p className="about-project">
-              <span>Final-year project</span>
-              Analysis of Matrix Invertibility and its Application in Encryption and Decryption Systems using the Hill Cipher Method
-            </p>
-          </div>
-        </div>
-
-        <div className="about-row" data-reveal>
-          <h3>What I do</h3>
-          <ul className="can">
-            {capabilities.map(({ title, text, proof: [label, href] }) => (
-              <li key={title}>
-                <h4>{title}</h4>
-                <p>{text}</p>
-                <a href={href}>{label}<Icon.Right aria-hidden="true" /></a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="about-row" data-reveal>
-          <h3>How I work</h3>
-          <div className="principles">
-            <div>
-              <p className="principle">Find what must always be true, then build so it stays true.</p>
-              <p>That habit comes from Mathematics. It is how I think about interfaces, contracts and everything between them.</p>
-            </div>
-            <div>
-              <p className="principle">Intelligence is not authority.</p>
-              <p>An AI agent can suggest. A person, or a contract with hard limits, decides.</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="about-row" data-reveal>
-          <h3>What I&apos;m still figuring out</h3>
-          <ul className="can">
-            {learning.map(({ title, text }) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
-          </ul>
+      <div className="about shell">
+        <div className="about-photo" data-reveal><Portrait /></div>
+        <div className="about-story" data-reveal>
+          <h2>About <em>me.</em></h2>
+          <p className="about-lead">I&apos;m Isaac, a software engineer in Lagos. Some people in Web3 know me as Laughter.</p>
+          <p>
+            I started with <a href="#interfaces">frontend</a>, and I still care about how a product feels to use. But I like to know how things work underneath, so I kept going: into backends, then smart contracts, then the protocols they run on.
+          </p>
+          <p>
+            Today I build across all of it. I write contracts in Solidity and Soroban, and I spend a lot of my time on privacy, like <a href="/work/stealthbridge">StealthBridge</a> for private payments and <a href="/work/zerynex">Zerynex</a> for Zcash transactions.
+          </p>
+          <p>
+            I also work with AI agents, and build workflows and automations around them. In <a href="/work/prigenfi">PrigenFi</a>, an agent can suggest a move, but only you can approve it. That is how I think agents should work.
+          </p>
+          <p>
+            I studied Mathematics, which is where my interest in cryptography began. I&apos;m still figuring out zero-knowledge proofs and fully homomorphic encryption, and I learn best by building with them.
+          </p>
         </div>
       </div>
     </section>
@@ -168,7 +137,7 @@ function Skills() {
       <h2 className="small-heading" data-reveal>The tools I use</h2>
       <dl className="skills">
         {skills.map((group) => (
-          <div key={group.title} className="skill-row" data-reveal>
+          <div key={group.title} className={group.exploring ? "skill-row is-exploring" : "skill-row"} data-reveal>
             <dt>{group.title}<span>{group.lead}</span></dt>
             <dd>{group.items.map((item) => <span key={item}>{item}</span>)}</dd>
           </div>

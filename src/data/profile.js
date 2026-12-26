@@ -13,48 +13,6 @@ export const socials = [
   { name: "Telegram", url: "https://t.me/isaacmakinde" },
 ];
 
-/** What I do, each with somewhere to see it. */
-export const capabilities = [
-  {
-    title: "Frontend",
-    text: "Fast, accessible apps in React, Next.js and TypeScript, from a Figma file to production.",
-    proof: ["See the frontend work", "/#interfaces"],
-  },
-  {
-    title: "Backend",
-    text: "APIs in Node.js and Rust, PostgreSQL, sessions, webhooks and deployment, so I can ship the whole product.",
-    proof: ["See StealthBridge", "/work/stealthbridge"],
-  },
-  {
-    title: "Smart contracts",
-    text: "Vaults, escrow, governance and signed quotes in Solidity, with Foundry tests. I also write contracts in Soroban and Clarity.",
-    proof: ["See Kudex", "/work/kudex"],
-  },
-  {
-    title: "Privacy",
-    text: "Tools and payment flows that reveal less, mostly on Zcash and Stellar.",
-    proof: ["See Zerynex", "/work/zerynex"],
-  },
-  {
-    title: "AI agents and workflows",
-    text: "I work with AI agents every day, and I build them: MCP servers, tool calling, and approval steps that keep a person in charge.",
-    proof: ["See PrigenFi", "/work/prigenfi"],
-  },
-  {
-    title: "Automation",
-    text: "CI pipelines, scheduled checks and scripts that take over the repetitive work and catch mistakes early.",
-    proof: ["See a daily check", "https://github.com/stealthbridge-labs/stealthbridge-contracts/blob/main/.github/workflows/testnet-daily.yml"],
-  },
-];
-
-/** Areas I am studying and using, without claiming to have mastered them. */
-export const learning = [
-  { title: "Zero-knowledge proofs", text: "How circuits and proof systems work, and how to use them safely in a product." },
-  { title: "Fully homomorphic encryption", text: "Computing on data that stays encrypted. I am applying it in PrigenFi with Zama." },
-  { title: "Cryptography", text: "Elliptic curves, finite fields, digital signatures and post-quantum schemes." },
-  { title: "Ethereum internals", text: "Execution clients and account abstraction. I have merged work in Besu and Erigon." },
-];
-
 export const experience = [
   {
     company: "Lumina", role: "Frontend Engineer", time: "May 2026 to Oct 2026", place: "Lagos, Nigeria",
@@ -143,7 +101,7 @@ export const education = [
   },
 ];
 
-/** Tools I have used in real projects. What I am still studying is in `learning`. */
+/** Split by how well I know it, so the list stays honest. */
 export const skills = [
   {
     title: "Frontend",
@@ -159,5 +117,11 @@ export const skills = [
     title: "Backend and tooling",
     lead: "Enough of the server to ship the whole product.",
     items: ["Node.js", "Axum", "PostgreSQL", "Supabase", "Firebase", "Sanity", "MCP servers", "GitHub Actions", "Vercel"],
+  },
+  {
+    title: "Still learning",
+    lead: "I use some of these in projects, but I would not call myself an expert yet.",
+    exploring: true,
+    items: ["Zero-knowledge circuits", "Fully homomorphic encryption", "Post-quantum signatures", "Account abstraction", "Ethereum client internals", "Rust systems work"],
   },
 ];

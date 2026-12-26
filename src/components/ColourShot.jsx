@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import Ext from "./Ext";
+import useCentred from "./useCentred";
 
 /**
  * A black and white screenshot that turns to colour on hover or focus.
@@ -7,13 +8,7 @@ import Ext from "./Ext";
  */
 export default function ColourShot({ project }) {
   const link = useRef(null);
-  const [colour, setColour] = useState(false);
-  useEffect(() => {
-    if (window.matchMedia("(hover: hover)").matches) return;
-    const io = new IntersectionObserver(([entry]) => setColour(entry.isIntersecting), { rootMargin: "-42% 0px -42% 0px" });
-    io.observe(link.current);
-    return () => io.disconnect();
-  }, []);
+  const colour = useCentred(link);
   return (
     <span ref={link} className="shot-frame">
       <Ext href={project.live} className={colour ? "gallery-shot mono is-colour" : "gallery-shot mono"} aria-label={`${project.name}, live site`}>
