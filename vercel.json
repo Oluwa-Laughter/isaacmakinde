@@ -13,6 +13,16 @@
       ],
       "destination": "https://isaacmakinde.xyz/:path*",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": false
+    },
+    {
+      "source": "/experience",
+      "destination": "/#experience",
+      "permanent": false
     }
   ],
   "functions": {
