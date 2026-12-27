@@ -37,7 +37,7 @@ export const routes = [
   {
     path: "/",
     title: "Isaac Makinde | Software Engineer, Blockchain and AI | Lagos",
-    description: "Isaac Makinde is a software engineer in Lagos, Nigeria, taking on web and mobile apps, blockchain, privacy and AI. Available worldwide.",
+    description: "Isaac Makinde is a software engineer in Lagos, Nigeria, building apps, blockchain, privacy and AI products. Available worldwide.",
     image: "/og/home.png",
     render: () => <Home />,
     ld: [personLd, siteLd, { "@type": "ProfilePage", url: absolute("/"), name: "Isaac Makinde", mainEntity: { "@id": personId }, isPartOf: { "@id": siteId } }],
@@ -63,7 +63,7 @@ export const routes = [
         "@type": "SoftwareSourceCode", name: project.name, description: project.summary, url: absolute("/work/" + project.slug),
         image: absolute(project.image.src), codeRepository: project.links.source, programmingLanguage: project.stack.filter((s) => /^(TypeScript|Solidity|Rust|Python|Go|Clarity)$/.test(s)),
         keywords: project.keywords, creativeWorkStatus: project.status,
-        [project.slug === "hashguard" ? "contributor" : "author"]: { "@type": "Person", "@id": personId, name: person.name },
+        [{ hashguard: "contributor", stealthbridge: "creator" }[project.slug] || "author"]: { "@type": "Person", "@id": personId, name: person.name },
       },
     ],
   })),

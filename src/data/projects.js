@@ -8,8 +8,8 @@ export const projects = [
   {
     slug: "stealthbridge", name: "StealthBridge", field: "Private payments",
     line: "Private cross-border stablecoin payments on Stellar.",
-    summary: "Send EURC or USDC without the public ledger showing who you paid or how much. It covers people, businesses with approval flows, and developers through an SDK.",
-    role: "Founder and lead engineer", status: "Live on Stellar Testnet", network: "Stellar Testnet, test assets only",
+    summary: "An open-source project I founded for sending EURC or USDC without the public ledger showing who you paid or how much. It serves people, businesses and developers.",
+    role: "Founder, with open-source contributors", status: "Live on Stellar Testnet", network: "Stellar Testnet, test assets only",
     stack: ["Next.js 16", "TypeScript", "Rust", "Axum", "PostgreSQL", "Soroban", "Groth16 proofs"],
     image: img("stealthbridge", "StealthBridge home page: Move value. Not exposure."),
     links: { live: "https://stealthbridge.vercel.app", source: "https://github.com/stealthbridge-labs", demo: "https://www.youtube.com/watch?v=QFb6yyijFn4", npm: "https://www.npmjs.com/package/@stealthbridge/sdk" },
@@ -18,7 +18,7 @@ export const projects = [
       "A public ledger is a strange place to run payroll. Pay a supplier or a freelancer in stablecoins and anyone can read the amount, the recipient and every payment that follows.",
       "StealthBridge keeps the useful part of a stablecoin, which is cheap settlement across borders, and hides the part that is nobody else's business.",
     ],
-    built: "I started the project and write most of it: the customer app, the TypeScript SDK, the Rust backend and the verification work around the contracts. It is open source, and other contributors have had work merged.",
+    built: "I founded the project and write most of it: the customer app, the TypeScript SDK, the Rust backend and the verification work around the contracts. It is open source, and other contributors have had work merged.",
     parts: [
       ["App", "Next.js. Signs people in with any Stellar wallet and builds proofs in the browser."],
       ["SDK", "TypeScript, published on npm. Owns wallet signing, note scanning and proof generation, so keys never leave the device."],
