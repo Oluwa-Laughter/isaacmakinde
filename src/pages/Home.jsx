@@ -6,7 +6,7 @@ import ProjectIndex from "../components/ProjectIndex";
 import ColourShot from "../components/ColourShot";
 import Portrait from "../components/Portrait";
 import PullLattice from "../components/PullLattice";
-import { highlights, prUrl, pulls, repoCount } from "../data/openSource";
+import { pulls, repoCount } from "../data/openSource";
 import { capabilities, education, experience, person, skills, socials } from "../data/profile";
 import { frontend, projects } from "../data/projects";
 
@@ -90,21 +90,8 @@ function OpenSource() {
         <h2>Merged into other<br /><em>people&apos;s code.</em></h2>
         <p>{pulls.length} pull requests merged across {repoCount} repositories, from Ethereum clients to Soroban contracts.</p>
       </header>
-      <div className="oss" data-reveal>
-        <PullLattice />
-      </div>
-      <ul className="merged">
-        {highlights.map((pr) => (
-          <li key={pr.repo + pr.number} data-reveal>
-            <Ext href={prUrl(pr)}>
-              <span className="merged-name">{pr.name}</span>
-              <span className="merged-note">{pr.note}</span>
-              <span className="merged-ref">#{pr.number}<Icon.Out aria-hidden="true" /></span>
-            </Ext>
-          </li>
-        ))}
-      </ul>
-      <a className="text-link" href="/open-source">All {pulls.length} pull requests <Icon.Right aria-hidden="true" /></a>
+      <div data-reveal><PullLattice /></div>
+      <p className="see-all" data-reveal><a className="button button-outline" href="/open-source">See the pull requests <Icon.Right aria-hidden="true" /></a></p>
     </section>
   );
 }
@@ -149,7 +136,7 @@ function About() {
 
 function Skills() {
   return (
-    <section id="skills" className="section shell">
+    <section id="skills" className="section shell after-list">
       <h2 className="small-heading" data-reveal>The tools I use</h2>
       <dl className="skills">
         {skills.map((group) => (

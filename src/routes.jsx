@@ -23,7 +23,7 @@ const personLd = {
   image: absolute("/isaac.webp"),
   address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Lagos" },
-  knowsAbout: ["Frontend engineering", "React", "Next.js", "TypeScript", "Solidity", "Smart contracts", "Soroban", "Rust", "Zcash", "Privacy engineering", "AI agents"],
+  knowsAbout: ["Software engineering", "Blockchain", "Frontend engineering", "Backend engineering", "TypeScript", "Solidity", "Smart contracts", "Soroban", "Rust", "Zcash", "Privacy engineering", "AI agents"],
   sameAs: socials.map((s) => s.url),
 };
 const siteLd = { "@type": "WebSite", "@id": siteId, url: absolute("/"), name: person.name, inLanguage: "en", publisher: { "@id": personId } };
@@ -37,7 +37,7 @@ export const routes = [
   {
     path: "/",
     title: "Isaac Makinde | Software Engineer, Blockchain and AI | Lagos",
-    description: "Isaac Makinde is a software engineer in Lagos, Nigeria, building React apps, smart contracts, privacy tools and AI agents. Available worldwide.",
+    description: "Isaac Makinde is a software engineer in Lagos, Nigeria, taking on web and mobile apps, blockchain, privacy and AI. Available worldwide.",
     image: "/og/home.png",
     render: () => <Home />,
     ld: [personLd, siteLd, { "@type": "ProfilePage", url: absolute("/"), name: "Isaac Makinde", mainEntity: { "@id": personId }, isPartOf: { "@id": siteId } }],
@@ -45,7 +45,7 @@ export const routes = [
   {
     path: "/work",
     title: "Work: smart contracts, privacy tools and interfaces | Isaac Makinde",
-    description: "Case studies by Isaac Makinde: private payments on Stellar, Zcash developer tools, confidential DeFi with AI agents, and the React and Next.js apps before them.",
+    description: "Case studies by Isaac Makinde: private payments on Stellar, Zcash developer tools, confidential DeFi with AI agents, and the apps before them.",
     image: "/og/home.png",
     render: () => <Work />,
     ld: [crumbs(["Home", "/"], ["Work", "/work"]), { "@type": "CollectionPage", url: absolute("/work"), name: "Work", about: { "@id": personId }, hasPart: projects.map((p) => ({ "@type": "CreativeWork", name: p.name, url: absolute("/work/" + p.slug) })) }],
