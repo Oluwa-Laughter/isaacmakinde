@@ -16,7 +16,7 @@ export const capabilities = [
   {
     title: "Build the interface",
     text: "Take a Figma file or a rough idea to a fast, accessible app in React and Next.js, with the states, forms and animation worked out.",
-    proof: ["See the frontend work", "/work#interfaces"],
+    proof: ["See the frontend work", "/#interfaces"],
   },
   {
     title: "Write and test contracts",

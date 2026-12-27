@@ -1,6 +1,4 @@
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Experience from "./pages/Experience";
 import Work from "./pages/Work";
 import CaseStudy from "./pages/CaseStudy";
 import OpenSource from "./pages/OpenSource";
@@ -69,22 +67,6 @@ export const routes = [
       },
     ],
   })),
-  {
-    path: "/about",
-    title: "About Isaac Makinde | Software engineer, called Laughter",
-    description: "Who Isaac Makinde is, what he can build across frontend, backend, smart contracts, privacy and AI agents, and the tools he uses.",
-    image: "/og/home.png",
-    render: () => <About />,
-    ld: [crumbs(["Home", "/"], ["About", "/about"]), { "@type": "AboutPage", url: absolute("/about"), name: "About Isaac Makinde", mainEntity: { "@id": personId } }],
-  },
-  {
-    path: "/experience",
-    title: "Experience, education and training | Isaac Makinde",
-    description: "Isaac Makinde's work at Lumina and Komtal Business Consult, his Mathematics degree from the University of Lagos, and smart contract training at Web3Bridge and Cyfrin.",
-    image: "/og/home.png",
-    render: () => <Experience />,
-    ld: [crumbs(["Home", "/"], ["Experience", "/experience"])],
-  },
   {
     path: "/open-source",
     title: "Open source: merged pull requests | Isaac Makinde",

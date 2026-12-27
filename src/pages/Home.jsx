@@ -3,11 +3,11 @@ import ContactForm from "../components/ContactForm";
 import Ext from "../components/Ext";
 import { Icon, socialIcon } from "../components/Icons";
 import ProjectIndex from "../components/ProjectIndex";
-import Gallery from "../components/Gallery";
+import ColourShot from "../components/ColourShot";
 import Portrait from "../components/Portrait";
 import PullLattice from "../components/PullLattice";
-import { pulls, repoCount } from "../data/openSource";
-import { education, experience, person, socials } from "../data/profile";
+import { highlights, prUrl, pulls, repoCount } from "../data/openSource";
+import { capabilities, education, experience, person, skills, socials } from "../data/profile";
 import { frontend, projects } from "../data/projects";
 
 /** The few shown on the home page. The rest are on /work. */
@@ -56,24 +56,6 @@ function Systems() {
   );
 }
 
-function About() {
-  return (
-    <section id="about" className="tint">
-      <div className="about about-brief shell">
-        <div className="about-photo" data-reveal><Portrait /></div>
-        <div className="about-story" data-reveal>
-          <h2>About <em>me.</em></h2>
-          <p className="about-lead">I&apos;m Isaac, though most people call me Laughter. I&apos;m a software engineer who builds the whole product, from the screen you touch to the contract underneath.</p>
-          <p>
-            I started with frontend and kept going: into backends, then smart contracts, then the protocols they run on. These days I also build privacy tools, and AI agents that have to ask first.
-          </p>
-          <a className="text-link" href="/about">More about me <Icon.Right aria-hidden="true" /></a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Interfaces() {
   return (
     <section id="interfaces" className="section shell">
@@ -81,8 +63,22 @@ function Interfaces() {
         <h2>Interfaces<br /><em>people use.</em></h2>
         <p>The craft I came from. Responsive, accessible, and quick to answer.</p>
       </header>
-      <Gallery items={frontend.slice(0, 2)} />
-      <p className="see-all" data-reveal><a className="button button-outline" href="/work#interfaces">See all frontend work <Icon.Right aria-hidden="true" /></a></p>
+      <div className="gallery">
+        {frontend.map((project) => (
+          <article key={project.name} className="gallery-item" data-reveal>
+            <ColourShot project={project} />
+            <div className="gallery-title">
+              <h3>{project.name}</h3>
+              <div className="links">
+                <Ext href={project.live} aria-label={`${project.name}, live site`}>Live <Icon.Out aria-hidden="true" /></Ext>
+                <Ext href={project.source} aria-label={`${project.name}, source code`}>Source <Icon.GitHub aria-hidden="true" /></Ext>
+              </div>
+            </div>
+            <p>{project.line}</p>
+            <p className="stack">{project.stack.join(", ")}</p>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
@@ -94,23 +90,125 @@ function OpenSource() {
         <h2>Merged into other<br /><em>people&apos;s code.</em></h2>
         <p>{pulls.length} pull requests merged across {repoCount} repositories, from Ethereum clients to Soroban contracts.</p>
       </header>
-      <div data-reveal><PullLattice /></div>
-      <p className="see-all" data-reveal><a className="button button-outline" href="/open-source">See the pull requests <Icon.Right aria-hidden="true" /></a></p>
+      <div className="oss" data-reveal>
+        <PullLattice />
+      </div>
+      <ul className="merged">
+        {highlights.map((pr) => (
+          <li key={pr.repo + pr.number} data-reveal>
+            <Ext href={prUrl(pr)}>
+              <span className="merged-name">{pr.name}</span>
+              <span className="merged-note">{pr.note}</span>
+              <span className="merged-ref">#{pr.number}<Icon.Out aria-hidden="true" /></span>
+            </Ext>
+          </li>
+        ))}
+      </ul>
+      <a className="text-link" href="/open-source">All {pulls.length} pull requests <Icon.Right aria-hidden="true" /></a>
     </section>
   );
 }
 
-/** Jobs and degree at a glance. The detail is on /experience. */
+function About() {
+  return (
+    <section id="about" className="tint">
+      <div className="about shell">
+        <div className="about-photo" data-reveal><Portrait /></div>
+        <div className="about-story" data-reveal>
+          <h2>About <em>me.</em></h2>
+          <p className="about-lead">I&apos;m Isaac, though most people call me Laughter. I&apos;m a software engineer who builds the whole product, from the screen you touch to the contract underneath.</p>
+          <p>
+            I started with <a href="#interfaces">frontend</a>, and I still care about how a product feels to use. But I like to know how things work underneath, so I kept going: into backends, then smart contracts, then the protocols they run on.
+          </p>
+          <p>
+            Today I build across all of it. I write contracts in Solidity and Soroban, and I spend a lot of my time on privacy, like <a href="/work/stealthbridge">StealthBridge</a> for private payments and <a href="/work/zerynex">Zerynex</a> for Zcash transactions.
+          </p>
+          <p>
+            I also work with AI agents, and build workflows and automations around them. In <a href="/work/prigenfi">PrigenFi</a>, an agent can suggest a move, but only you can approve it. That is how I think agents should work.
+          </p>
+          <p>
+            I studied Mathematics, which is where my interest in cryptography began. I&apos;m still figuring out zero-knowledge proofs and fully homomorphic encryption, and I learn best by building with them.
+          </p>
+        </div>
+      </div>
+      <div className="shell">
+        <h3 className="small-heading can-heading" data-reveal>What I can do</h3>
+        <ul className="can">
+          {capabilities.map(({ title, text, proof: [label, href] }) => (
+            <li key={title} data-reveal>
+              <h4>{title}</h4>
+              <p>{text}</p>
+              <a href={href}>{label}<Icon.Right aria-hidden="true" /></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="section shell">
+      <h2 className="small-heading" data-reveal>The tools I use</h2>
+      <dl className="skills">
+        {skills.map((group) => (
+          <div key={group.title} className={group.exploring ? "skill-row is-exploring" : "skill-row"} data-reveal>
+            <dt>{group.title}<span>{group.lead}</span></dt>
+            <dd>{group.items.map((item) => <span key={item}>{item}</span>)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Entries({ items }) {
+  return (
+    <ul className="entries">
+      {items.map((item) => (
+        <li key={item.company} data-reveal>
+          <div className="entry-head">
+            <h3>{item.link ? <Ext href={item.link}>{item.company}<Icon.Out aria-hidden="true" /></Ext> : item.company}</h3>
+            <p>{item.role}</p>
+            <p className="entry-meta">{item.time}{item.place && <><br />{item.place}</>}</p>
+          </div>
+          <div className="entry-body">
+            <p>{item.summary}</p>
+            {item.points.length > 0 && <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+            {item.builds && (
+              <div className="built">
+                <h4>Built in training</h4>
+                <ul>{item.builds.map(([name, url]) => <li key={name}><Ext href={url}>{name}</Ext></li>)}</ul>
+              </div>
+            )}
+            {item.tags && <p className="stack">{item.tags.join(", ")}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Experience() {
   return (
     <section id="experience" className="section shell after-list">
-      <h2 className="small-heading" data-reveal>Experience</h2>
-      <ul className="brief">
-        {[...experience, education[0]].map((item) => (
-          <li key={item.company} data-reveal><b>{item.company}</b><span>{item.role}</span><span>{item.time}</span></li>
-        ))}
-      </ul>
-      <p className="see-all" data-reveal><a className="button button-outline" href="/experience">Experience and training <Icon.Right aria-hidden="true" /></a></p>
+      <header className="heading" data-reveal>
+        <h2>Experience</h2>
+        <p>Where I have worked, and what I was responsible for.</p>
+      </header>
+      <Entries items={experience} />
+    </section>
+  );
+}
+
+function Education() {
+  return (
+    <section id="education" className="section shell after-list">
+      <header className="heading" data-reveal>
+        <h2>Education<br /><em>and training.</em></h2>
+      </header>
+      <Entries items={education} />
     </section>
   );
 }
@@ -133,5 +231,5 @@ function Contact() {
 }
 
 export default function Home() {
-  return <><Hero /><About /><Systems /><Interfaces /><OpenSource /><Experience /><Contact /></>;
+  return <><Hero /><About /><Systems /><Interfaces /><OpenSource /><Skills /><Experience /><Education /><Contact /></>;
 }

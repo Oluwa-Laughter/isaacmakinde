@@ -1,4 +1,5 @@
-import Gallery from "../components/Gallery";
+import Ext from "../components/Ext";
+import { Icon } from "../components/Icons";
 import { morph } from "../components/morph";
 import { frontend, projects } from "../data/projects";
 
@@ -21,12 +22,19 @@ export default function Work() {
           </article>
         ))}
       </section>
-      <section id="interfaces" className="section shell ruled">
-        <header className="heading" data-reveal>
-          <h2>Interfaces<br /><em>people use.</em></h2>
-          <p>Frontend projects. Responsive, accessible, and quick to answer.</p>
-        </header>
-        <Gallery items={frontend} />
+      <section className="section shell ruled">
+        <h2 className="small-heading">Frontend projects</h2>
+        <ul className="merged">
+          {frontend.map((project) => (
+            <li key={project.name}>
+              <Ext href={project.live}>
+                <span className="merged-name">{project.name}</span>
+                <span className="merged-note">{project.line}</span>
+                <span className="merged-ref">Live<Icon.Out aria-hidden="true" /></span>
+              </Ext>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
