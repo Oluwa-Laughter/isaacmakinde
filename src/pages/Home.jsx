@@ -10,6 +10,9 @@ import { highlights, prUrl, pulls, repoCount } from "../data/openSource";
 import { capabilities, education, experience, person, skills, socials } from "../data/profile";
 import { frontend, projects } from "../data/projects";
 
+/** The few shown on the home page. The rest are on /work. */
+const featured = ["stealthbridge", "prigenfi", "zerynex", "kudex"].map((slug) => projects.find((p) => p.slug === slug));
+
 function Hero() {
   return (
     <section className="hero shell">
@@ -44,9 +47,10 @@ function Systems() {
       <div className="shell">
         <header className="heading" data-reveal>
           <h2>Blockchain, privacy<br /><em>and agents.</em></h2>
-          <p>Nine systems I designed or built. Each one has a page that says what works, what does not yet, and which network it runs on.</p>
+          <p>Selected systems I designed or built. Each one has a page that says what works, what does not yet, and which network it runs on.</p>
         </header>
-        <ProjectIndex items={projects} />
+        <ProjectIndex items={featured} />
+        <p className="see-all" data-reveal><a className="button button-primary" href="/work">See all projects <Icon.Right aria-hidden="true" /></a></p>
       </div>
     </section>
   );
