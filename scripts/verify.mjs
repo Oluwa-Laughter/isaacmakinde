@@ -36,6 +36,9 @@ for (const [path, html] of pages) {
     else if (seen[key].has(value)) bad(`same ${key} as ${seen[key].get(value)}`);
     else seen[key].set(value, path);
   }
+  const shown = (text = "") => text.replace(/&(amp|quot|lt);/g, "x").length;
+  if (shown(title) > 60) bad(`title is ${shown(title)} characters, search results cut it at about 60`);
+  if (shown(description) > 160) bad(`description is ${shown(description)} characters, the limit is 160`);
   if (!/<html lang="en"/.test(html)) bad("missing lang");
   if (count(html, /<h1[ >]/g) !== 1) bad(`has ${count(html, /<h1[ >]/g)} h1 elements`);
   if (/<!--(head|app)-->|%SITE_/.test(html)) bad("has an unfilled placeholder");
